@@ -7715,9 +7715,7 @@ const productSpecs = {
     }
   },
   "222": {
-    "area": {
-      "missing": "Для 2 слоёв не указана"
-    },
+    "area": "≈ 10 м² в два слоя",
     "kit": "Основа и отвердитель",
     "groups": {
       "Как смешать": {
@@ -7733,7 +7731,7 @@ const productSpecs = {
         "Температура воздуха": null,
         "Слои и расход": "2–3 слоя. Один сухой слой — 18–30 мкм, два — 36–60 мкм. Теоретический расход зависит от цвета и составляет 100–120 г/м².",
         "Степень блеска": "Полуглянцевая, 37–49 % при угле измерения 45°.",
-        "Площадь комплекта": "Для 2 слоёв площадь не указана. В техописании не уточнено, на сколько слоёв дан расход 100–120 г/м²."
+        "Площадь комплекта": "Около 10 м² в два слоя для комплекта 2,19 кг. Расчёт при среднем расходе 110 г/м² на слой, без учёта потерь при нанесении."
       },
       "Сушка и готовность": {
         "Между слоями": "При распылении «мокрый по мокрому» — 5–10 минут. При обычном нанесении второй слой допускается через 20–30 минут.",
@@ -7745,9 +7743,7 @@ const productSpecs = {
     }
   },
   "mat": {
-    "area": {
-      "missing": "Для 2 слоёв не указана"
-    },
+    "area": "≈ 10 м² в два слоя",
     "kit": "Основа и отвердитель",
     "groups": {
       "Как смешать": {
@@ -7763,7 +7759,7 @@ const productSpecs = {
         "Температура воздуха": null,
         "Слои и расход": "2–3 слоя. Один сухой слой — 18–30 мкм, два — 36–60 мкм. Теоретический расход зависит от цвета и составляет 100–120 г/м².",
         "Степень блеска": "Матовая, 20–36 % при угле измерения 45°.",
-        "Площадь комплекта": "Для 2 слоёв площадь не указана. В техописании не уточнено, на сколько слоёв дан расход 100–120 г/м²."
+        "Площадь комплекта": "Около 10 м² в два слоя для комплекта 2,19 кг. Расчёт при среднем расходе 110 г/м² на слой, без учёта потерь при нанесении."
       },
       "Сушка и готовность": {
         "Между слоями": "При распылении «мокрый по мокрому» — 5–10 минут. При обычном нанесении второй слой допускается через 20–30 минут.",
@@ -7986,7 +7982,7 @@ function renderDetail(){
   panel.innerHTML=`<div class="cd-layout"><div class="cd-visual"><div class="cd-photo-frame"><button type="button" class="catalog-close" aria-label="Закрыть">×</button><img class="cd-photo" src="${catalogPhoto(p)}" alt="Упаковка ${esc(title)}"></div>${p.id==='211'?'<div class="cd-colour-info"><strong>Цвет: светло-серый</strong></div>':''}</div>
     <div class="cd-info"><header class="cd-head"><small>${kind}</small><h3 id="detail-title">${title}</h3><p>${esc(p.description.split('. ')[0].replace(/\.$/,'')+'.')}</p></header>
     <p class="cd-specline">${esc([p.pack,area,spec.kit&&spec.kit.charAt(0).toLowerCase()+spec.kit.slice(1)].filter(Boolean).join(' · '))}</p>
-    <dl class="cd-specs"><div><dt>Фасовка</dt><dd>${esc(p.pack)}</dd></div><div><dt>Площадь</dt><dd>${area?esc(area):'уточняется'}${condition?`<small>${esc(condition)}</small>`:''}</dd></div><div><dt>В комплекте</dt><dd>${esc(spec.kit)}</dd></div></dl>
+    <dl class="cd-specs"><div><dt>Фасовка</dt><dd>${esc(p.pack)}</dd></div><div><dt>Площадь</dt><dd>${area?esc(area):'уточняется'}${condition?`<small>${['222','mat'].includes(p.id)?'в ':''}${esc(condition)}</small>`:''}</dd></div><div><dt>В комплекте</dt><dd>${esc(spec.kit)}</dd></div></dl>
     <div class="catalog-buy-frame"><div class="cd-buy">${cdBuy(p)}</div><p class="cd-saved" role="status"></p></div><div class="cd-apply" id="cd-apply">${technicalGroups(p)}${productDocs[p.id]?`<details class="cd-docs"><summary>Документы</summary>${docTiles(p.id)}</details>`:`<a class="catalog-pdf" href="${esc(p.pdf)}" download>Техническое описание · PDF</a>`}</div><section class="cd-primer" aria-live="polite" hidden></section></div></div>`;
   $('.pd-body',pdDialog).replaceChildren(panel);
   if(!pdDialog.open){pdReturn=document.activeElement;pdDialog.showModal()}
