@@ -3780,18 +3780,21 @@
   "city": "Чернянка",
   "name": "Магазин \"Керамикс\"",
   "details": [
-   "Адрес: пгт. Чернянка, ул. Степана Разина, 35",
+   "Адрес: пгт. Чернянка, ул. Степана Разина, 8а",
    "Телефоны: +7 (4722) 36-06-07",
    "+7 (910) 030-36-07",
    "Сайт: https://keramix-oskol.ru"
   ],
   "addresses": [
-   "пгт. Чернянка, ул. Степана Разина, 35"
+   "пгт. Чернянка, ул. Степана Разина, 8а"
   ],
   "coords": [
    50.93816,
    37.81509
-  ]
+  ],
+  "points": {
+   "пгт. Чернянка, ул. Степана Разина, 8а": [37.807249, 50.927650]
+  }
  },
  {
   "region": "Брянская область",
@@ -4378,17 +4381,20 @@
   "city": "Краснодар",
   "name": "Торговый дом «Краски и Технологии» (ИП Баженов И.В.)",
   "details": [
-   "Адрес: Краснодар, ул. Ростовское шоссе, д. 14",
+   "Адрес: Ростовское ш., 14/19, Краснодар",
    "Телефоны: +7(918)0385511",
    "E-mail: kvil@inbox.ru; zakaz@kittd.ru"
   ],
   "addresses": [
-   "Краснодар, ул. Ростовское шоссе, д. 14"
+   "Ростовское ш., 14/19, Краснодар"
   ],
   "coords": [
    45.04534,
    38.98178
-  ]
+  ],
+  "points": {
+   "Ростовское ш., 14/19, Краснодар": [38.987818, 45.071109]
+  }
  },
  {
   "region": "Крым",
@@ -5581,7 +5587,12 @@ function renderAddress() {
   }
   $('#map-route').href='https://yandex.ru/maps/?'+(point?
     new URLSearchParams({rtext:origin+'~'+point[1]+','+point[0],rtt:'auto'}):params);
-  if(address && !point)$('#map-route').href='https://yandex.ru/maps/?'+new URLSearchParams({rtext:origin+'~'+shop.city+', '+displayAddress(address),rtt:'auto'});
+  if(address && !point){
+    const formatted=displayAddress(address);
+    const hasCity=formatted.split(',').some(part=>part.trim().replace(/^(?:г|пгт)\.\s*/i,'').toLowerCase()===shop.city.toLowerCase());
+    const destination=hasCity?formatted:shop.city+', '+formatted;
+    $('#map-route').href='https://yandex.ru/maps/?'+new URLSearchParams({rtext:origin+'~'+destination,rtt:'auto'});
+  }
   $('#map-route').textContent=address?'Построить маршрут':'Открыть город в Яндекс Картах ↗';
 }
 function displayAddress(address) {
