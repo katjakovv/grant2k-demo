@@ -1,55 +1,167 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
-<script>
-if (location.protocol === 'file:') {
-  location.replace('https://katjakovv.github.io/grant2k-demo/editor.html');
-}
-</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>GRANT2K — редактор сайта</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>GRANT2K — редактор сайта</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
 @font-face{font-family:Okta;src:url(assets/OktaNeue-Regular.otf)}@font-face{font-family:Okta;src:url(assets/OktaNeue-SemiBold.otf);font-weight:600}
-:root{--ink:#2f385a;--ground:#f1f3f7;--line:#dce0e7;--muted:#606a7b;--accent:#ff5300}*{box-sizing:border-box}body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;margin:0;font:14px/1.45 Okta,Arial,sans-serif;color:var(--ink);background:var(--ground)}button,input,select{font:inherit;color:inherit}button,a,input,select{touch-action:manipulation}button{min-height:40px;padding:7px 12px;border:1px solid var(--line);background:white;cursor:pointer;border-radius:6px}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{border-color:var(--ink);background:#e5e9ef}button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}a{color:inherit;text-underline-offset:3px}.top{flex-shrink:0;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px}.brand{display:flex;align-items:center;gap:16px}.brand img{width:126px;height:auto}h1{font-size:17px;font-weight:600;margin:0}.actions,.devices,.modes,.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.actions{justify-content:flex-end}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);flex:1;min-height:0;gap:8px;padding:0 8px 8px 0}.panel{padding:12px 18px 24px;overflow-y:auto}.panel h2{font-size:15px;margin:22px 0 12px}.panel p{color:var(--muted);font-size:13px}.panel label{font-size:13px;display:block}.field{display:grid;grid-template-columns:1fr 102px;gap:8px;align-items:center;margin:10px 0}.field input,.field select{width:100%;height:36px;border:1px solid #cbd0d9;border-radius:5px;padding:4px 8px;background:white;min-width:0}.field input[type=color]{padding:3px;height:36px}.field select{font-size:12px}.panel select.scope{width:100%;height:40px;background:white;border:1px solid #cbd0d9;padding:6px;border-radius:5px}.selection{padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px}.selection strong{display:block;overflow-wrap:anywhere}.selection p{margin:8px 0 0}.selection .row{margin-top:10px}.canvas{min-width:0;display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.canvas-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.metrics{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.stage{flex:1;min-height:0;overflow:auto;background:#e7ebf0;display:flex;justify-content:center;align-items:flex-start;padding:16px}.frame-wrap{position:relative;background:#fff;flex-shrink:0}iframe{border:0;display:block;transform-origin:top left;background:white}.status{padding:10px 16px;min-height:42px;font-size:13px;border-top:1px solid var(--line);overflow-wrap:anywhere}.empty{padding:24px 0}.hint{margin:8px 0;color:var(--muted);font-size:12px}.control-note{font-size:11px;color:var(--muted);margin:0}.settings-toggle{display:none}.mode-hint{padding:0 16px 12px;color:var(--muted);font-size:13px}#fields{padding-bottom:16px}.selected-name{max-height:60px;overflow:hidden}#save{min-width:158px}@media(max-width:760px){.top{padding:8px 12px;gap:8px;flex-wrap:wrap}.brand img{width:100px}h1{font-size:15px}.actions{gap:4px}.actions button{font-size:12px;padding:6px 8px}.layout{height:auto;display:block;padding:0 8px 8px}.panel{display:none;position:fixed;top:var(--editor-top,108px);bottom:8px;left:8px;right:8px;z-index:4;background:var(--ground);border:1px solid var(--line);border-radius:10px}.layout.settings-open .panel{display:block}.canvas{height:100%}.settings-toggle{display:inline-block}.canvas-head{padding:8px;gap:6px}.devices button,.modes button{padding:6px 8px;font-size:12px}.stage{padding:8px}.mode-hint{padding:0 8px 8px}.status{font-size:12px;padding:8px}.field{grid-template-columns:1fr 120px}}
-.brand-palette{grid-column:1/-1;display:flex;gap:4px;margin:0 0 4px}.brand-swatch{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;min-height:36px;padding:4px}.brand-swatch i{width:24px;height:24px;border:1px solid #cbd0d9;border-radius:3px}.brand-swatch[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
-
-.lease-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;background:#f1f3f7;font-size:13px}.lease-bar button{min-height:32px;padding:3px 9px;font-size:12px}body.read-only #fields{opacity:.55;pointer-events:none}body.read-only .selection{opacity:.65}
-[hidden]{display:none!important}#access{padding:16px;max-height:78vh;overflow:auto}#access input{font:inherit}#release-list label{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 0;border-bottom:1px solid #ddd}#release-list input{margin-right:8px}body:has(#access:not([hidden])) .layout{display:none}</style></head><body>
-<header class="top"><div class="brand"><img src="assets/grant2k-logo.svg" alt="GRANT2K"><h1>Редактор сайта</h1></div><div class="actions"><button id="undo" disabled title="Отменить последнее изменение">Отменить</button><button id="redo" disabled title="Повторить отменённое изменение">Повторить</button><button id="begin" class="primary" disabled>Начать редактирование</button><button id="save" disabled>Сохранить в черновик</button><button id="finish" hidden>Сохранить и закончить</button><a href="?publish" rel="noopener" target="_blank">Выбрать для сайта</a><a href="./" id="exit">Выйти</a></div></header>
+:root{--ink:#2f385a;--ground:#f1f3f7;--line:#dce0e7;--muted:#606a7b;--accent:#ff5300}*{box-sizing:border-box}body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;margin:0;font:14px/1.45 Okta,Arial,sans-serif;color:var(--ink);background:var(--ground)}button,input,select{font:inherit;color:inherit}button,a,input,select{touch-action:manipulation}button{min-height:40px;padding:7px 12px;border:1px solid var(--line);background:white;cursor:pointer;border-radius:6px}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{border-color:var(--ink);background:#e5e9ef}button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}a{color:inherit;text-underline-offset:3px}.top{flex-shrink:0;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px}.brand{display:flex;align-items:center;gap:16px}.brand img{width:126px;height:auto;background:var(--ink);padding:6px;border-radius:4px}h1{font-size:17px;font-weight:600;margin:0}.actions,.canvas-head,.modes,.lease-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.actions{justify-content:flex-end}.layout{flex:1;min-height:0;margin:0 12px 12px}
+.canvas{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.canvas-head,.lease-bar,.mode-hint,.status{padding:8px 14px}
+.canvas-head{border-bottom:1px solid var(--line)}.canvas-head label{display:flex;align-items:center;gap:6px}
+.canvas-head select{min-height:40px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.lease-bar{background:var(--ground);justify-content:space-between}.mode-hint,.status{font-size:13px}
+.stage{flex:1;min-height:0;overflow:auto;background:#e7ebf0;display:flex;justify-content:center;align-items:flex-start;padding:8px}
+.frame-wrap{background:white;flex:none}iframe{display:block;border:0;transform-origin:top left;background:white}
+.status{border-top:1px solid var(--line)}body:has(#access:not([hidden])) .actions{display:none}
+@media(max-width:760px){.top{padding:6px 10px;display:block}.brand{gap:8px}.brand img{width:90px}
+.actions{justify-content:flex-start;gap:4px;margin-top:6px}.actions button,.modes button{min-height:32px;padding:4px 8px}
+.layout{margin:0 4px 4px}.canvas-head{gap:5px;padding:6px}.canvas-head select{min-height:32px}.canvas-head label{font-size:12px}
+.lease-bar,.mode-hint,.status{padding:4px 8px}.lease-bar button{min-height:30px}}
+#access{padding:16px;max-height:78vh;overflow:auto}#access input{font:inherit}#release-list label{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 0;border-bottom:1px solid #ddd}#release-list input{margin-right:8px}body:has(#access:not([hidden])) .layout{display:none}</style></head><body>
+<header class="top"><div class="brand"><img src="assets/grant2k-logo.svg" alt="GRANT2K"><h1>Редактор текстов</h1></div><div class="actions"><button id="undo" disabled title="Отменить последнее изменение">Отменить</button><button id="redo" disabled title="Повторить отменённое изменение">Повторить</button><button id="begin" class="primary" disabled>Начать редактирование</button><button id="save" disabled>Сохранить в черновик</button><button id="finish" hidden>Сохранить и закончить</button><a href="?publish" rel="noopener" target="_blank">Выбрать для сайта</a><a href="./" id="exit">Выйти</a></div></header>
 <section id="access" aria-labelledby="access-title"><h2 id="access-title">Общий черновик</h2><form id="draft-access"><label>Ключ черновика <input required id="draft-key" type="password" autocomplete="off"></label> <button>Открыть черновик</button></form><p id="access-note" role="status">Доступ по ключу для grant2k-draft.</p><div id="publish-fields" hidden><div id="release-list"></div><label>Ваш ключ публикации для grant2k-demo <input id="publish-key" type="password" autocomplete="off"></label> <button id="release-selected" hidden>Опубликовать выбранное</button></div></section>
-<div class="layout" id="layout"><aside class="panel" aria-label="Настройки оформления"><div class="row"><b>Оформление</b><button class="settings-toggle" id="close-settings">Закрыть</button></div><p>Выберите элемент на странице. Настройки применяются сразу, и сохраняются в общий черновик.</p><label for="scope">Где применить изменения</label><select class="scope" id="scope"><option value="all">На всех экранах</option><option value="phone">Только телефон · до 640 px</option><option value="tablet">Только планшет · 641–1100 px</option><option value="desktop">Только компьютер · от 1101 px</option></select><p class="hint">Пустое поле — исходное оформление. Числа в подсказках показывают текущий вид.</p><div class="selection"><strong class="selected-name" id="selected-name">Элемент пока не выбран</strong><p id="selected-type">В режиме «Оформление» нажмите на текст, кнопку или блок справа.</p><div class="row"><button id="parent" disabled>Выбрать блок выше</button><button id="reset" disabled>Сбросить настройки</button></div></div><div id="fields" hidden></div></aside>
-<main class="canvas"><div class="canvas-head"><div class="modes" role="group" aria-label="Режим"><button data-mode="design" aria-pressed="true">Оформление</button><button data-mode="text" aria-pressed="false">Текст</button><button data-mode="preview" aria-pressed="false">Просмотр</button></div><div class="devices" role="group" aria-label="Размер экрана"><button data-device="phone" aria-pressed="false">Телефон</button><button data-device="tablet" aria-pressed="false">Планшет</button><button data-device="desktop" aria-pressed="true">Компьютер</button><button class="settings-toggle" id="settings">Настройки</button></div><span class="metrics" id="metrics">1440 px</span></div><div class="lease-bar" role="status"><span id="lease-label">Проверяю, свободен ли редактор…</span><button id="lease-refresh">Проверить</button></div><div class="mode-hint" id="mode-hint">Нажмите на элемент, чтобы настроить его оформление.</div><div class="stage" id="stage"><div class="frame-wrap" id="frame-wrap"><iframe id="site-frame" title="Предпросмотр сайта GRANT2K" ></iframe></div></div><div class="status" id="status" role="status" aria-live="polite">Загружаю сайт и сохранённые настройки…</div></main></div>
+<main class="layout canvas" id="layout">
+  <div class="canvas-head">
+    <label>Раздел <select id="section"></select></label>
+    <label id="product-label" hidden>Продукт <select id="product"></select></label>
+    <div class="modes" role="group" aria-label="Режим">
+      <button data-mode="text" disabled>Текст</button>
+      <button data-mode="preview" aria-pressed="true">Просмотр</button>
+    </div>
+    <label>Экран <select id="device"><option value="desktop">Компьютер</option><option value="tablet">Планшет</option><option value="phone">Телефон</option></select></label>
+  </div>
+  <div class="lease-bar"><span id="lease-label" role="status"></span><button id="lease-refresh">Проверить доступ</button></div>
+  <div id="mode-hint" class="mode-hint"></div>
+  <div class="stage" id="stage"><div class="frame-wrap" id="frame-wrap"><iframe id="site-frame" title="Предпросмотр сайта GRANT2K"></iframe></div></div>
+  <div class="status" id="status" role="status">Загружаю черновик…</div>
+</main>
 <script>
 'use strict';
-const $=s=>document.querySelector(s),frame=$('#site-frame');let bridge,selected=null,selector='',mode='preview',device='desktop',scope='all',connected=false,hadLease=false;
-const widths={phone:390,tablet:820,desktop:1440};
-// Толщины, для которых на сайте есть файлы шрифтов. Остальные браузер подменит ближайшими.
-const fontWeights={Okta:['400','600','700'],Unbounded:['500','700']};
-const brandColors=[['#2f385a','Тёмно-синий','Текст и заголовки'],['#ff5300','Оранжевый','Кнопки и акценты'],['#ffffff','Белый','Фон и текст на тёмном'],['#e0e3e2','Светлый фон','Нейтральные подложки'],['#dfdff1','Серо-голубой','Фон блоков'],['#fe8ee0','Розовый','Декор, понемногу']];
-const specs=[
-['Текст',[['font-size','Размер, px','number',8,300],['font-weight','Толщина','select',['400:Обычный · 400','500:Средний · 500','600:Полужирный · 600','700:Жирный · 700']],['line-height','Интервал строк, ×','number',.8,4,.05],['letter-spacing','Межбуквенный, px','number',-10,30,.1],['text-align','Выравнивание','select',['left:Слева','center:По центру','right:Справа']],['color','Цвет текста','color']]],
-['Отступы внутри, px',[['padding-top','Сверху','number',0,300],['padding-right','Справа','number',0,300],['padding-bottom','Снизу','number',0,300],['padding-left','Слева','number',0,300]]],
-['Отступы снаружи, px',[['margin-top','Сверху','number',-200,300],['margin-right','Справа','number',-200,300],['margin-bottom','Снизу','number',-200,300],['margin-left','Слева','number',-200,300],['gap','Между элементами','number',0,200]]],
-['Рамка и фон',[['border-width','Толщина, px','number',0,30],['border-style','Стиль рамки','select',['none:Нет','solid:Сплошная','dashed:Штриховая','dotted:Точечная']],['border-color','Цвет рамки','color'],['border-radius','Скругление, px','number',0,300],['background-color','Цвет фона','color']]],
-['Расположение',[['max-width','Макс. ширина, px','number',20,3000],['align-self','Внутри ряда','select',['auto:По умолчанию','start:В начале','center:По центру','end:В конце','stretch:Растянуть']]]]];
-for(const [title,fields]of specs){const h=document.createElement('h2');h.textContent=title;$('#fields').append(h);for(const [prop,label,type,min,max,step]of fields){const row=document.createElement('div');row.className='field';const l=document.createElement('label');l.htmlFor='f-'+prop;l.textContent=label;const input=document.createElement(type==='select'?'select':'input');input.id='f-'+prop;input.dataset.prop=prop;if(type==='select'){input.append(new Option('Исходное',''));for(const v of min){const [value,text]=v.split(':');input.append(new Option(text,value))}}else{input.type=type;if(type==='number'){input.min=min;input.max=max;input.step=step||1}}row.append(l,input);if(type==='color'){const wrap=document.createElement('div');wrap.append(input);const reset=document.createElement('button');reset.type='button';reset.textContent='Исходный';reset.style.cssText='font-size:11px;min-height:25px;padding:2px 6px';reset.onclick=()=>change(prop,'');wrap.append(reset);row.append(wrap);const palette=document.createElement('div');palette.className='brand-palette';palette.setAttribute('role','group');palette.setAttribute('aria-label','Фирменные цвета: '+label.toLowerCase());for(const [hex,name,use] of brandColors){const swatch=document.createElement('button');swatch.type='button';swatch.className='brand-swatch';swatch.dataset.colorProp=prop;swatch.dataset.hex=hex;swatch.title=name+' · '+use;swatch.setAttribute('aria-label',name+' '+hex.toUpperCase()+': '+use);swatch.setAttribute('aria-pressed','false');const sample=document.createElement('i');sample.style.backgroundColor=hex;sample.setAttribute('aria-hidden','true');swatch.append(sample);swatch.onclick=()=>change(prop,hex,'color');palette.append(swatch)}row.append(palette)}input.addEventListener('change',()=>{if(type==='number'&&input.value!==''&&!input.checkValidity()){input.reportValidity();return}change(prop,input.value,type)});$('#fields').append(row)}}
-function message(s){$('#status').textContent=s;syncButtons()}
-function syncButtons(){if(!bridge)return;const s=bridge.getState(),mine=bridge.hasLease(),pending=bridge.getLock().pending;$('#undo').disabled=!mine||!s.undo||bridge.busy;$('#redo').disabled=!mine||!s.redo||bridge.busy;$('#save').disabled=!mine||!s.dirty||bridge.busy||pending;$('#begin').disabled=mine||pending||bridge.busy;$('#begin').hidden=mine;$('#finish').hidden=!mine;$('#finish').disabled=bridge.busy||pending;document.body.classList.toggle('read-only',!mine);$('#parent').disabled=!mine||!selected||selected.parentElement?.tagName==='BODY';$('#reset').disabled=!mine||!selected;for(const b of document.querySelectorAll('[data-mode]'))b.disabled=b.dataset.mode!=='preview'&&!mine;}
-function size(){const w=widths[device],area=$('#stage');const scale=Math.min(1,Math.max(180,area.clientWidth-32)/w);const height=Math.max(350,(area.clientHeight-32)/scale);frame.style.width=w+'px';frame.style.height=height+'px';frame.style.transform=`scale(${scale})`;$('#frame-wrap').style.width=w*scale+'px';$('#frame-wrap').style.height=height*scale+'px';$('#metrics').textContent=`${w} px · ${Math.round(scale*100)}%`;}
-new ResizeObserver(size).observe($('#stage'));new ResizeObserver(()=>document.documentElement.style.setProperty('--editor-top',document.querySelector('.top').getBoundingClientRect().height+'px')).observe(document.querySelector('.top'));
-function makeSelector(el){let path=[];while(el&&el!==frame.contentDocument.documentElement){if(el.dataset.designId)return `[data-design-id="${el.dataset.designId}"]`+(path.length?' > '+path.join(' > '):'');const tag=el.localName;const peers=Array.from(el.parentElement?.children||[]).filter(e=>e.localName===tag);path.unshift(`${tag}:nth-of-type(${peers.indexOf(el)+1})`);el=el.parentElement}return ''}
-function pick(el){if(!bridge?.hasLease()||!el||el.closest('[data-editor-ui],script,style,svg')||['HTML','BODY'].includes(el.tagName))return;selected?.removeAttribute('data-design-selected');selected=el;selector=makeSelector(el);if(!selector)return;selected.setAttribute('data-design-selected','');$('#selected-name').textContent=(el.textContent?.trim().replace(/\s+/g,' ').slice(0,76)||el.getAttribute('alt')||'Элемент');$('#selected-type').textContent=`${({H1:'Заголовок',H2:'Заголовок',H3:'Заголовок',P:'Абзац',SPAN:'Текст',BUTTON:'Кнопка',A:'Ссылка',IMG:'Изображение',SECTION:'Секция',DIV:'Блок'})[el.tagName]||'Элемент'} · ${scope==='all'?'все экраны':({phone:'телефон',tablet:'планшет',desktop:'компьютер'})[scope]}`;$('#fields').hidden=false;$('#parent').disabled=!el.parentElement||el.parentElement.tagName==='BODY';$('#reset').disabled=false;fill();}
-function colorHex(v){const m=v.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);return m?'#'+m.slice(1).map(n=>Number(n).toString(16).padStart(2,'0')).join(''):'#2f385a'}
-function fill(){if(!selected)return;const values=bridge.getState().styles,computed=frame.contentWindow.getComputedStyle(selected);for(const input of document.querySelectorAll('[data-prop]')){const prop=input.dataset.prop,key=`${scope}|${selector}|${prop}`,value=values[key]||'';if(input.type==='color')input.value=value||colorHex(computed.getPropertyValue(prop));else if(input.tagName==='SELECT'){if(prop==='font-weight'){const fam=computed.fontFamily.split(',')[0].replace(/["']/g,'').trim(),avail=fontWeights[fam];for(const o of input.options)o.hidden=!!(o.value&&avail&&!avail.includes(o.value)&&o.value!==value);input.title=avail?'Есть начертания '+fam+': '+avail.join(', '):''}input.value=value}else{input.value=value.replace(/px$/,'');input.placeholder=String(prop==='line-height'?Math.round(parseFloat(computed.lineHeight)/parseFloat(computed.fontSize)*100)/100:(parseFloat(computed.getPropertyValue(prop))||0));input.title='Текущее значение: '+computed.getPropertyValue(prop)}input.style.borderColor=value?'#2f385a':''}for(const swatch of document.querySelectorAll('[data-color-prop]'))swatch.setAttribute('aria-pressed',$('#f-'+swatch.dataset.colorProp).value.toLowerCase()===swatch.dataset.hex)}
-function change(prop,value,type){if(!selected||bridge.busy||!bridge.hasLease())return;const styles=bridge.getState().styles,key=`${scope}|${selector}|${prop}`;if(value==='')delete styles[key];else styles[key]=type==='number'&&!['line-height'].includes(prop)?value+'px':value;if(prop==='border-width'&&Number(value)>0&&!styles[`${scope}|${selector}|border-style`])styles[`${scope}|${selector}|border-style`]='solid';if(!bridge.setStyles(styles)){message('Проверьте значение: оно вне допустимого диапазона.');fill();return}fill();syncButtons();}
-function setMode(v){if(v!=='preview'&&bridge&&!bridge.hasLease())v='preview';mode=v;bridge?.setMode(v);for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===v);$('#mode-hint').textContent=({design:'Нажмите на элемент, чтобы настроить его оформление.',text:'Нажмите на фразу, чтобы изменить текст. Для переходов удерживайте Alt.',preview:'Сайт работает как у посетителя. Переключайте устройства и проверяйте результат.'})[v];if(selected)selected.toggleAttribute('data-design-selected',v==='design');}
-for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
-for(const b of document.querySelectorAll('[data-device]'))b.onclick=()=>{device=b.dataset.device;for(const x of document.querySelectorAll('[data-device]'))x.setAttribute('aria-pressed',x===b);if(scope!=='all'){scope=device;$('#scope').value=scope}size();requestAnimationFrame(()=>{if(selected)pick(selected)})};
-$('#scope').onchange=()=>{scope=$('#scope').value;if(scope!=='all'){device=scope;for(const x of document.querySelectorAll('[data-device]'))x.setAttribute('aria-pressed',x.dataset.device===device);size()}if(selected)pick(selected)};
-$('#parent').onclick=()=>pick(selected?.parentElement);
-$('#reset').onclick=()=>{if(!selected||bridge.busy||!bridge.hasLease())return;const styles=bridge.getState().styles;for(const k of Object.keys(styles))if(k.startsWith(`${scope}|${selector}|`))delete styles[k];bridge.setStyles(styles);fill();syncButtons()};
-$('#undo').onclick=()=>{bridge.undo();fill();syncButtons()};$('#redo').onclick=()=>{bridge.redo();fill();syncButtons()};$('#save').onclick=()=>bridge?.save();$('#begin').onclick=()=>bridge?.beginEditing();$('#finish').onclick=()=>bridge?.finishEditing();$('#lease-refresh').onclick=()=>bridge?.refreshLease();
-$('#settings').onclick=()=>$('#layout').classList.toggle('settings-open');$('#close-settings').onclick=()=>$('#layout').classList.remove('settings-open');
+const $ = selector => document.querySelector(selector);
+const frame = $('#site-frame');
+let bridge, hadLease = false;
+const widths = {phone:390, tablet:820, desktop:1440};
+$('#device').value = matchMedia('(max-width:760px)').matches ? 'phone' : 'desktop';
+function size() {
+  const width = widths[$('#device').value];
+  const area = $('#stage');
+  const scale = Math.min(1, Math.max(1,area.clientWidth - 16) / width);
+  const height = Math.max(180,(area.clientHeight - 16) / scale);
+  frame.style.width = width + 'px';
+  frame.style.height = height + 'px';
+  frame.style.transform = 'scale(' + scale + ')';
+  $('#frame-wrap').style.width = width * scale + 'px';
+  $('#frame-wrap').style.height = height * scale + 'px';
+}
+new ResizeObserver(size).observe($('#stage'));
+$('#device').onchange = size;
+function message(text) {
+  $('#status').textContent = text;
+  syncButtons();
+}
+function syncButtons() {
+  if (!bridge) return;
+  const state = bridge.getState(), mine = bridge.hasLease();
+  const waiting = bridge.busy || bridge.getLock().pending;
+  $('#undo').disabled = !mine || waiting || !state.undo;
+  $('#redo').disabled = !mine || waiting || !state.redo;
+  $('#save').disabled = !mine || waiting || !state.dirty;
+  $('#begin').disabled = mine || waiting;
+  $('#begin').hidden = mine;
+  $('#finish').hidden = !mine;
+  $('#finish').disabled = waiting;
+  $('[data-mode=text]').disabled = !mine || waiting;
+}
+function setMode(mode) {
+  bridge?.setMode(mode);
+  for (const button of document.querySelectorAll('[data-mode]'))
+    button.setAttribute('aria-pressed',String(button.dataset.mode === mode));
+  $('#mode-hint').textContent = mode === 'text'
+    ? 'Нажмите на текст в предпросмотре, чтобы его изменить.'
+    : 'В режиме просмотра можно открывать карточки и проверять черновик.';
+}
+for (const button of document.querySelectorAll('[data-mode]'))
+  button.onclick = () => setMode(button.dataset.mode);
+$('#undo').onclick = () => bridge.undo();
+$('#redo').onclick = () => bridge.redo();
+$('#save').onclick = () => bridge.save();
+$('#begin').onclick = () => bridge.beginEditing();
+$('#finish').onclick = () => bridge.finishEditing();
+$('#lease-refresh').onclick = () => bridge.refreshLease();
 $('#exit').onclick=async e=>{e.preventDefault();if(bridge?.busy||bridge?.getLock().pending)return;if(bridge?.isDirty()&&!confirm('Выйти без сохранения изменений?'))return;if(bridge?.hasLease()||bridge?.isDirty())await bridge.finishEditing(true);bridge?.clearToken();location.href='./'};
 window.addEventListener('beforeunload',e=>{if(bridge?.isDirty()){e.preventDefault();e.returnValue=''}});
-function updateLease(){if(!bridge)return;const s=bridge.getLock();$('#lease-label').textContent=s.pending?'Проверяю доступ…':s.error?s.error:s.mine?'Редактор занят вами · '+s.name:s.occupied?'Сейчас редактирует '+s.name+'. Доступен только просмотр.':'Редактор свободен. Можно начать работу.';if(s.mine&&!hadLease)setMode('design');if(!s.mine)setMode('preview');hadLease=s.mine;syncButtons();}
-function connect(){if(connected)return;if(!frame.contentWindow.grantEditor?.ready){setTimeout(connect,100);return}connected=true;bridge=frame.contentWindow.grantEditor;const win=frame.contentWindow,doc=frame.contentDocument;const mark=doc.createElement('style');mark.textContent='[data-design-selected]{outline:2px solid #ff5300!important;outline-offset:3px!important}';doc.head.append(mark);win.addEventListener('click',e=>{if(mode!=='design'||e.altKey||e.target.closest('[data-editor-ui]'))return;e.preventDefault();e.stopImmediatePropagation();if(!bridge.busy&&bridge.hasLease())pick(e.target)},true);win.addEventListener('grant-editor-status',e=>message(e.detail));win.addEventListener('grant-editor-change',()=>{fill();syncButtons()});win.addEventListener('grant-editor-lock',updateLease);updateLease();message('Режим просмотра. Для изменений нажмите «Начать редактирование».');size();}
-frame.addEventListener('load',()=>{if(frame.srcdoc){connected=false;connect()}});
+function updateLease() {
+  const lock = bridge.getLock();
+  $('#lease-label').textContent = lock.pending ? 'Проверяю доступ…' : lock.error ||
+    (lock.mine ? 'Редактирует ' + lock.name : lock.occupied ? 'Сейчас редактирует ' + lock.name : 'Редактор свободен.');
+  if (lock.mine !== hadLease || !lock.mine) setMode(lock.mine ? 'text' : 'preview');
+  hadLease = lock.mine;
+  syncButtons();
+}
+const sections = [
+  ['.hero','Первый экран'], ['#applications','Применение'], ['#benefits','Преимущества'],
+  ['#catalog','Каталог'], ['#how','Инструкции'], ['#faq','Вопросы и ответы'],
+  ['#reviews','Отзывы'], ['.objects-sec','Объекты'], ['#buy','Где купить'],
+  ['#workshops','Оптом'], ['footer','Подвал']
+];
+function setupNavigation(doc) {
+  const section = $('#section'), product = $('#product');
+  section.replaceChildren(...sections.filter(([selector]) => doc.querySelector(selector))
+    .map(([selector,label]) => new Option(label,selector)));
+  function cards() { return [...doc.querySelectorAll('#catalog-grid button[data-product]')]; }
+  function showProducts() {
+    doc.querySelector('#catalog [data-filter="Все"]')?.click();
+    product.replaceChildren(new Option('Обзор каталога',''), ...cards().map(card => {
+      const label = ['.pack-name','.pc-finish'].map(sel => card.querySelector(sel)?.textContent.trim()).filter(Boolean).join(' · ');
+      return new Option(label || card.textContent.trim(),card.dataset.product);
+    }));
+  }
+  section.onchange = () => {
+    for (const dialog of doc.querySelectorAll('dialog[open]')) dialog.close();
+    $('#product-label').hidden = section.value !== '#catalog';
+    if (section.value === '#catalog') showProducts();
+    doc.querySelector(section.value)?.scrollIntoView({block:'start',behavior:'instant'});
+  };
+  product.onchange = () => {
+    if (!product.value) doc.querySelector('#product-dialog[open]')?.close();
+    else {
+      let card = cards().find(item => item.dataset.product === product.value);
+      if (!card) {
+        doc.querySelector('#catalog [data-filter="Все"]')?.click();
+        card = cards().find(item => item.dataset.product === product.value);
+      }
+      card?.click();
+    }
+  };
+  const dialog = doc.querySelector('#product-dialog');
+  if (dialog) {
+    const syncProduct = () => {
+      if (!dialog.open) { product.value = ''; return; }
+      const id = dialog.querySelector('#product-detail')?.dataset.tone;
+      if (!id) return;
+      section.value = '#catalog';
+      $('#product-label').hidden = false;
+      if (![...product.options].some(option => option.value === id)) {
+        const card = cards().find(item => item.dataset.product === id);
+        product.add(new Option(card?.querySelector('.pack-name')?.textContent || id,id));
+      }
+      product.value = id;
+    };
+    new MutationObserver(syncProduct).observe(dialog,{attributes:true,attributeFilter:['open'],childList:true,subtree:true});
+  }
+  showProducts();
+}
+frame.addEventListener('load', () => {
+  if (!frame.srcdoc) return;
+  const win = frame.contentWindow;
+  bridge = win.grantEditor;
+  if (!bridge?.ready) { message('Не удалось открыть тексты черновика. Обновите редактор.'); return; }
+  setupNavigation(frame.contentDocument);
+  win.addEventListener('grant-editor-status',event => message(event.detail));
+  win.addEventListener('grant-editor-change',syncButtons);
+  win.addEventListener('grant-editor-lock',updateLease);
+  updateLease();
+  message('Черновик открыт.');
+  size();
+});
 const draftRepo = 'grant2k-draft';
 const liveRepo = 'grant2k-demo';
 const publishing = new URLSearchParams(location.search).has('publish');
@@ -91,12 +203,19 @@ async function openDraft(key) {
     return [path,URL.createObjectURL(new Blob([decodeFile(file)],{type}))];
   }));
   for (const [path,url] of [...assets,...Object.entries(manifest.data.embedded)]) html=html.split(path).join(url);
+  const doc = new DOMParser().parseFromString(html,'text/html');
+  const previous = doc.querySelector('script#grant-text-editor');
+  if (!previous) throw new Error('В этой версии черновика отсутствует редактор текстов.');
+  const script = doc.createElement('script');
+  script.src = new URL('assets/text-editor.js',location.href).href;
+  previous.replaceWith(script);
+  html = '<!doctype html>' + doc.documentElement.outerHTML;
   window.grantDraftSession={key,initial:texts.data};
   document.getElementById('access').hidden=true;
   frame.srcdoc=html;
   message('Открываю общий черновик…');
 }
-const groups=['texts','styles'];
+const groups=['texts'];
 const valueAt=(doc,group,key)=>Object.hasOwn(doc[group],key)?doc[group][key]:undefined;
 function assignValue(doc,group,key,value) {
   if(value===undefined) delete doc[group][key];
@@ -104,6 +223,15 @@ function assignValue(doc,group,key,value) {
 }
 async function readRelease(key) {
   return Promise.all([jsonFile(draftRepo,'release-base.json',key),jsonFile(draftRepo,'texts.json',key),jsonFile(liveRepo,'texts.json','')]);
+}
+function displayField(key) {
+  if (key.startsWith('["product",')) {
+    try {
+      const [,product,original] = JSON.parse(key);
+      return 'Продукт ' + product + ' · ' + original;
+    } catch {}
+  }
+  return 'Текст · ' + key;
 }
 function showRelease(files) {
   review=files;
@@ -117,11 +245,11 @@ function showRelease(files) {
       const box=document.createElement('input');
       box.type='checkbox'; box.disabled=conflict; box.dataset.group=group; box.value=key;
       const label=document.createElement('label');
-      label.append(box,document.createTextNode((group==='texts'?'Текст · ':'Оформление · ')+key+'\nНа сайте: '+(current??'исходное значение')+' → в черновике: '+(after??'исходное значение')+(conflict?' · На сайте есть другая правка. Нужна сверка.':'')));
+      label.append(box,document.createTextNode(displayField(key)+'\nНа сайте: '+(current??'исходное значение')+' → в черновике: '+(after??'исходное значение')+(conflict?' · На сайте есть другая правка. Нужна сверка.':'')));
       releaseList.append(label);
     }
   }
-  accessNote.textContent=releaseList.children.length?'Отметьте строки для сайта. Остальные останутся в черновике.':'Все правки текста и оформления сверены с публикацией.';
+  accessNote.textContent=releaseList.children.length?'Отметьте строки для сайта. Остальные останутся в черновике.':'Все правки текста сверены с публикацией.';
   releaseButton.hidden=!releaseList.children.length;
 }
 async function publishSelected() {
