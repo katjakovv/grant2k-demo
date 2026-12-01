@@ -1,7 +1,15 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <!-- Яндекс Метрика: тестовый лендинг на GitHub Pages -->
 <script>
-if (location.hostname === 'katjakovv.github.io' && location.pathname.startsWith('/grant2k-demo/')) {
+const trackingQuery = new URLSearchParams(location.search);
+const landingTracking = window.top === window.self && location.hostname === 'katjakovv.github.io'
+  && ['/grant2k-demo/', '/grant2k-demo/index.html'].includes(location.pathname)
+  && !['preview','editor','test','_ym_debug','ym_debug'].some(key => trackingQuery.has(key))
+  && trackingQuery.get('utm_medium') !== 'test';
+function landingGoal(name, params = {}) {
+  if (landingTracking) window.ym?.(114814405,'reachGoal',name,{[name]:params});
+}
+if (landingTracking) {
   (function(m,e,t,r,i,k,a){
     m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
     m[i].l=1*new Date();
@@ -9,20 +17,6 @@ if (location.hostname === 'katjakovv.github.io' && location.pathname.startsWith(
     k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
   })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114814405','ym');
   ym(114814405,'init',{ssr:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
-  function trackLandingLink(event) {
-    if (event.type === 'auxclick' && event.button !== 1) return;
-    const link = event.target.closest('a[href]');
-    if (!link || link.closest('#reviews')) return;
-    if (link.getAttribute('href') === '#buy') {
-      ym(114814405, 'reachGoal', 'where_to_buy');
-      return;
-    }
-    const sellers = {'ozon.ru': 'Ozon', 'vseinstrumenti.ru': 'ВсеИнструменты'};
-    const seller = sellers[link.hostname.replace(/^www\./, '')];
-    if (seller) ym(114814405, 'reachGoal', 'seller_click', {seller});
-  }
-  document.addEventListener('click', trackLandingLink, true);
-  document.addEventListener('auxclick', trackLandingLink, true);
 
 }
 </script>
@@ -5260,12 +5254,12 @@ function catalog(){
   }).join('');
   if(filter==='Все'){
     grid.insertAdjacentHTML('beforeend','<article class="catalog-help"><h3>Не знаете, что выбрать?</h3><p>Ответьте на несколько вопросов — покажем материал или систему для вашей задачи.</p><button type="button" class="btn">Подобрать материал →</button></article>');
-    grid.querySelector('.catalog-help button').onclick=e=>{answers={};quizPreset=null;history=[];quizStep='material';quizReset();renderQuiz();openDialog($('#quiz'));$('#quiz').addEventListener('close',()=>{if(e.target.isConnected)e.target.focus({preventScroll:true})},{once:true})};
+    grid.querySelector('.catalog-help button').onclick=e=>{answers={};quizPreset=null;history=[];quizStep='material';quizReset();startAttempt();renderQuiz();openDialog($('#quiz'));$('#quiz').addEventListener('close',()=>{if(e.target.isConnected)e.target.focus({preventScroll:true})},{once:true})};
   }
   $$('.product-card',grid).forEach(card=>card.onclick=()=>detail(card.dataset.product));
   if(selected)renderDetail();
 }
-function detail(id){selected=id;renderDetail()}
+function detail(id,origin){selected=id;renderDetail(origin)}
 const productColours = JSON.parse(document.getElementById("product-colours").textContent);
 const productTitles = {
   '211':['Эпоксидный грунт','УниЭпокс 211'],
@@ -5344,7 +5338,7 @@ document.addEventListener('click',e=>{
   }else if(t.classList.contains('cp-no')){cdPrimerOff.add(sysSig(items));cdPrimerState();panel.querySelector('.cd-apply details summary')?.focus({preventScroll:true})}
   else if(t.classList.contains('cp-open'))openMySystems();
   else if(t.classList.contains('cp-ask'))goBuy(['211','232']);
-  else if(t.classList.contains('cp-finish')){answers={};quizPreset=null;history=[];quizStep='material';quizReset();renderQuiz();openDialog($('#quiz'))}
+  else if(t.classList.contains('cp-finish')){answers={};quizPreset=null;history=[];quizStep='material';quizReset();startAttempt();renderQuiz();openDialog($('#quiz'))}
 });
 const productDocs={"211": [["ТО", "Техническое описание", "assets/211.pdf", "PDF, 0,4 МБ"], ["ДС", "Декларация о соответствии", "assets/211-ds.pdf", "PDF, 0,9 МБ"], ["ПБ", "Паспорт безопасности", "assets/211-pb.pdf", "PDF, 1,4 МБ"], ["СГР", "Свидетельство о госрегистрации", "assets/211-sgr.pdf", "PDF, 4,9 МБ"]], "232": [["ТО", "Техническое описание", "assets/232.pdf", "PDF, 0,3 МБ"], ["ДС", "Декларация о соответствии", "assets/232-ds.pdf", "PDF, 0,9 МБ"], ["ПБ", "Паспорт безопасности", "assets/232-pb.pdf", "PDF, 1,4 МБ"], ["СГР", "Свидетельство о госрегистрации", "assets/232-sgr.pdf", "PDF, 5,6 МБ"]], "222": [["ТО", "Техническое описание", "assets/222.pdf", "PDF, 0,2 МБ"], ["ДС", "Декларация о соответствии", "assets/222-ds.pdf", "PDF, 0,9 МБ"], ["ПБ", "Паспорт безопасности", "assets/222-pb.pdf", "PDF, 1,4 МБ"], ["СГР", "Свидетельство о госрегистрации", "assets/222-sgr.pdf", "PDF, 1,7 МБ"]], "mat": [["ТО", "Техническое описание", "assets/mat.pdf", "PDF, 0,2 МБ"], ["ДС", "Декларация о соответствии", "assets/222-ds.pdf", "PDF, 0,9 МБ"], ["ПБ", "Паспорт безопасности", "assets/mat-pb.pdf", "PDF, 1,4 МБ"], ["СГР", "Свидетельство о госрегистрации", "assets/222-sgr.pdf", "PDF, 1,7 МБ"]], "kovka": [["ТО", "Техническое описание", "assets/kovka.pdf", "PDF, 0,6 МБ"], ["ДС", "Декларация о соответствии", "assets/kovka-ds.pdf", "PDF, 0,5 МБ"], ["СГР", "Свидетельство о госрегистрации", "assets/kovka-sgr.pdf", "PDF, 1,0 МБ"]]};
 function docTiles(id){const list=productDocs[id]||[];return list.length?`<ul class="doc-tiles">${list.map(([abbr,name,href,meta])=>`<li><a class="doc-tile" href="${esc(href)}" target="_blank" rel="noopener"><span class="doc-abbr" aria-hidden="true">${esc(abbr)}</span><span class="doc-name">${esc(name)}<small>${esc(meta)}</small></span></a></li>`).join('')}</ul>`:''}
@@ -5377,7 +5371,7 @@ pdDialog.addEventListener('close',()=>{
   const back=pdReturn?.isConnected&&pdReturn.closest('#catalog-grid')?pdReturn:$(`#catalog-grid .product-card[data-product="${id}"]`);
   pdReturn=null;back?.focus({preventScroll:true});
 });
-function renderDetail(){
+function renderDetail(origin){
   $('#product-detail')?.remove();
   const cards=$$('#catalog-grid .product-card');
   for(const card of cards){
@@ -5397,7 +5391,7 @@ function renderDetail(){
     <dl class="cd-specs"><div><dt>Фасовка</dt><dd>${esc(p.pack)}</dd></div><div><dt>Площадь</dt><dd>${area?esc(area):'уточняется'}${condition?`<small>${['222','mat'].includes(p.id)?'в ':''}${esc(condition)}</small>`:''}</dd></div><div><dt>В комплекте</dt><dd>${esc(spec.kit)}</dd></div></dl>
     <div class="catalog-buy-frame"><div class="cd-buy">${cdBuy(p)}</div><p class="cd-saved" role="status"></p></div><div class="cd-apply" id="cd-apply">${technicalGroups(p)}${productDocs[p.id]?`<details class="cd-docs"><summary>Документы</summary>${docTiles(p.id)}</details>`:`<a class="catalog-pdf" href="${esc(p.pdf)}" download>Техническое описание · PDF</a>`}</div><section class="cd-primer" aria-live="polite" hidden></section></div></div>`;
   $('.pd-body',pdDialog).replaceChildren(panel);
-  if(!pdDialog.open){pdReturn=document.activeElement;pdDialog.showModal()}
+  if(!pdDialog.open){pdReturn=document.activeElement;pdDialog.showModal();landingGoal('product_view',{product:p.id,...(origin||controlContext())})}
   pdDialog.scrollTop=0;
   const close=panel.querySelector('.catalog-close');
   close.onclick=()=>pdDialog.close();
@@ -5441,7 +5435,7 @@ $('.hero-crop').onclick = event => {
   function openOnArrival(now) {
     if (document.activeElement !== card || !card.isConnected) return;
     if (Math.abs(window.scrollY - target) <= 2) {
-      detail(id);
+      detail(id,controlContext($('.hero-crop')));
     } else if (now - started < 4000) {
       heroScrollFrame = requestAnimationFrame(openOnArrival);
     }
@@ -5466,8 +5460,80 @@ function resultPresentation(r){
  return `<div class="result-system ${system?'':'single'}">${groups.map(g=>`<div class="result-stage"><h3>${g.title}</h3>${g.ids.length>1?'<p class="result-choice-note">Полуглянцевая или матовая — нужна только одна.</p>':''}<div class="result-options ${g.ids.length>1?'alternatives':''}">${g.ids.map((id,i)=>{const p=products.find(x=>x.id===id);return `<article class="result-product">${g.ids.length>1?`<span class="result-or">${i===0?'Вариант: полуглянец':'Или: матовая поверхность'}</span>`:''}<img src="${p.image}" alt="Комплект ${esc(p.name)}"><h3>${esc(p.name)}</h3><p class="note">${esc(p.kind)} · ${esc(p.pack)}</p><div class="actions"><button class="btn ghost" data-result-product="${id}">Подробнее о материале →</button></div>${purchaseLinks(p)}</article>`}).join('')}</div></div>`).join('')}</div>${system?'<p class="result-choice-note">Для этой системы нужны оба материала: грунт и финишное покрытие. Они приобретаются отдельно.</p>':''}`;
 }
 // Claude, шаг 12: подбор по ТЗ, раздел 4 — «шаг N из M», исполнение ИП 222, шаг цвета, результат «Система покрытия»
+
+let lastControl = null;
+document.addEventListener('click', event => {
+  lastControl = event.target.closest('button,a,[role="button"]');
+  const control=lastControl;
+  setTimeout(() => { if(lastControl===control) lastControl=null },0);
+}, true);
+function controlContext(control = lastControl) {
+  const block = control?.closest('dialog,section,header,footer,nav,[id="catalog-mobile-actions"]');
+  return {block:block?.id || block?.classList[0] || block?.tagName.toLowerCase() || 'page',
+    button:control?.id || control?.dataset.designId || control?.dataset.quizObject || control?.textContent.trim().slice(0,70) || 'unknown'};
+}
+let attempt = null;
+function startAttempt() {
+  attempt = {id:crypto.randomUUID(),origin:controlContext(),step:null,finished:false,sequence:0};
+  landingGoal('quiz_start',{attempt:attempt.id,...attempt.origin,task:quizPreset || 'unspecified'});
+}
+function quizTracking() {
+  if (!attempt || attempt.step === quizStep) return;
+  attempt.step = quizStep;
+  const context = {attempt:attempt.id,...attempt.origin};
+  if (quizStep === 'result') {
+    if (!attempt.finished) {
+      attempt.finished = true;
+      const ids=result().ids.filter(id=>!qzAlt() || id==='211' || id===answers.variant);
+      landingGoal('quiz_result',{...context,products:ids.join('+') || 'consultation'});
+    }
+  } else landingGoal('quiz_step',{...context,question:quizStep,step:qzPath().indexOf(quizStep)+1});
+}
+function photoInfo(button) {
+  const figure=button.closest('figure');
+  return {photo:button.dataset.photo.split('/').pop(),object:figure.querySelector('strong').textContent,
+    coating:figure.querySelector('figcaption span').textContent};
+}
+function dealerContext(element) {
+  const card=element.closest('.dealer-card');
+  if (!card) return {};
+  return {dealer:card.dataset.dealer,point:card.dataset.point,city:card.dataset.city};
+}
+function linkGoal(event) {
+  if (event.type==='auxclick' && event.button!==1) return;
+  const link=event.target.closest('a[href]');
+  if (!link) return;
+  const where=controlContext(link).block;
+  const review=link.closest('.rv-card');
+  if (review && link.matches('.rv-src')) {landingGoal('review_source_click',{review:review.dataset.review});return}
+  if (link.closest('#reviews')) return;
+  const dealer=dealerContext(link);
+  const city=dealer.city || citiesByKey.get(cityKey(citySelect.value)) || 'unspecified';
+  const product=link.dataset.analyticsProduct || link.closest('#product-detail')?.dataset.tone || (link.closest('#buy') && buyFocus?.join('+')) || 'unspecified';
+  if (link.protocol==='tel:') {
+    const phones=[...(link.closest('.dealer-card')?.querySelectorAll('a[href^="tel:"]') || [])];
+    const numbers=[...new Set(phones.map(a=>a.href))];
+    landingGoal('call_click',{...dealer,recipient:dealer.point?'dealer':'manufacturer',number:dealer.point?'phone_'+(numbers.indexOf(link.href)+1):'main',where});
+  } else if (link.matches('.dc-route,#map-route')) landingGoal('dealer_route_click',dealer);
+  else if (/\.pdf$/i.test(link.pathname)) {
+    const file=link.pathname.split('/').pop();
+    landingGoal('document_download',{document:file,product:product==='unspecified'?(Object.keys(productDocs).find(id=>productDocs[id].some(doc=>doc[2].endsWith('/'+file))) || 'general'):product});
+  } else if (link.getAttribute('href')==='#buy' && !link.hasAttribute('data-dealer-product')) landingGoal('where_to_buy_click',{where,product});
+  else {
+    const host=link.hostname.replace(/^www\./,'');
+    const market={'ozon.ru':'Ozon','vseinstrumenti.ru':'ВсеИнструменты'}[host];
+    if (market || (dealer.point && /^https?:$/.test(link.protocol))) {
+      landingGoal('outbound_seller',{...dealer,where,city,product,seller:market||dealer.dealer,
+        destination:market?(link.pathname.includes('/product/')?'product':'search'):'dealer_site',
+        ...(link.closest('#buy') && buyAttempt ? {attempt:buyAttempt} : {})});
+    }
+  }
+}
+document.addEventListener('click',linkGoal,true);
+document.addEventListener('auxclick',linkGoal,true);
+
 let quizChoice=null;
-function quizReset(){qzOrigin=null;qzAsking=null;quizChoice=null}
+function quizReset(){attempt=null;qzOrigin=null;qzAsking=null;quizChoice=null}
 const qzVariant={'222':'Полуглянцевое','mat':'Матовое'};
 const qzName=id=>catalogType[id]+' '+productTitles[id][1];
 function qzAlt(a=answers){const r=result(a);return r.ids.includes('222')&&r.ids.includes('mat')}
@@ -5534,14 +5600,16 @@ function qzResult(body){
 }
 function renderQuiz(){
   const body=$('#quiz-body'),titles={material:'Какая поверхность?',object:'Что красите?',location:'Где будет стоять?',finish:'Какой блеск или эффект?',variant:'Какое исполнение ИП 222?'};
-  body.onclick=null;qzHead();
+  body.onclick=null;qzHead();quizTracking();
   if(quizStep==='result')qzResult(body);
   else{
     const trail=qzTrail(),opts=quizStep==='variant'?['222','mat']:quizOptions(),label=v=>quizStep==='variant'?qzVariant[v]:labels[v];
     const intro=quizStep==='variant'?'Полуглянцевая или матовая грунт-эмаль — нужна только одна.':trail?'':'Несколько вопросов — и подходящий материал или последовательность покрытий.';
     body.innerHTML=`<h2 id="quiz-title">${titles[quizStep]}</h2>${intro?`<p class="qz-sub">${esc(intro)}</p>`:''}<div class="quiz-options">${opts.map(v=>`<button type="button" class="quiz-option${quizChoice===v?' is-chosen':''}" data-answer="${v}"${quizChoice===v?' aria-current="true"':''}><span>${label(v)}</span><span class="qz-arr" aria-hidden="true">›</span></button>`).join('')}</div>`;
     $$('[data-answer]',body).forEach(b=>b.onclick=()=>{
-      const v=b.dataset.answer;history.push({step:quizStep,answers:{...answers},chosen:v});
+      const v=b.dataset.answer;
+      if(attempt) landingGoal('quiz_answer',{attempt:attempt.id,question:quizStep,answer:v,sequence:++attempt.sequence});
+      history.push({step:quizStep,answers:{...answers},chosen:v});
       answers[quizStep]=v;
       if(quizStep==='finish'&&(v==='satin'||v==='matte')){
         answers.finish='satin';
@@ -5550,9 +5618,7 @@ function renderQuiz(){
       if(quizStep==='material'&&quizPreset&&!answers.object)answers.object=quizPreset;
       quizChoice=null;quizStep=qzNext();
       renderQuiz();
-      if (quizStep === 'result' && location.hostname === 'katjakovv.github.io' && location.pathname.startsWith('/grant2k-demo/')) {
-        window.ym?.(114814405, 'reachGoal', 'quiz_result');
-      }});
+});
   }
   qzHead();
   $('#quiz-title').setAttribute('tabindex','-1');$('#quiz-title').focus({preventScroll:true});$('#quiz-body').scrollTop=0;
@@ -5561,13 +5627,13 @@ $('#quiz-back-top').onclick=qzBack;
 $('#benefit-docs-open').onclick=()=>openDialog($('#benefit-docs'));if($('#ft-docs'))$('#ft-docs').onclick=()=>openDialog($('#benefit-docs'));
 $$('[data-quiz]').forEach(b=>b.onclick=()=>{
   if(b.closest('#nav')){ $('#nav').classList.remove('open');$('.menu-toggle').setAttribute('aria-expanded','false');$('.menu-toggle').focus() }
-  answers={};history=[];quizStep='material';quizPreset=null;quizReset();renderQuiz();openDialog($('#quiz'))});
-$$('[data-quiz-object]').forEach(b=>b.onclick=()=>{answers={};history=[];quizStep='material';quizPreset=b.dataset.quizObject;quizReset();renderQuiz();openDialog($('#quiz'))});
+  answers={};history=[];quizStep='material';quizPreset=null;quizReset();startAttempt();renderQuiz();openDialog($('#quiz'))});
+$$('[data-quiz-object]').forEach(b=>b.onclick=()=>{answers={};history=[];quizStep='material';quizPreset=b.dataset.quizObject;quizReset();startAttempt();renderQuiz();openDialog($('#quiz'))});
 // Claude, шаг 2: «До / После» в карточках применения и синхронизация вкладок с каруселью
 (()=>{const sec=$('#applications');if(!sec)return;const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
- $$('.app-photo',sec).forEach(ph=>$$('[data-ba]',ph).forEach(b=>b.onclick=()=>{ph.dataset.state=b.dataset.ba;$$('[data-ba]',ph).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+ $$('.app-photo',sec).forEach(ph=>$$('[data-ba]',ph).forEach(b=>b.onclick=()=>{if(ph.dataset.state!==b.dataset.ba)landingGoal('before_after',{example:ph.closest('.app-card').id,state:b.dataset.ba});ph.dataset.state=b.dataset.ba;$$('[data-ba]',ph).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
  const track=$('.apps-track',sec),cards=$$('.app-card',sec),tabs=$$('[data-app-tab]',sec),dots=$$('.apps-dots i',sec),count=$('.apps-count b',sec);let active=0;
- function mark(i){active=i;tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(j===i)));dots.forEach((d,j)=>d.classList.toggle('on',j===i));count.textContent=i+1;const t=tabs[i],row=t.parentElement;if(row.scrollWidth>row.clientWidth+1)row.scrollTo({left:t.offsetLeft-row.offsetLeft-16,behavior:smooth()})}
+ function mark(i){if(i!==active)landingGoal('app_tab',{example:cards[i].id});active=i;tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(j===i)));dots.forEach((d,j)=>d.classList.toggle('on',j===i));count.textContent=i+1;const t=tabs[i],row=t.parentElement;if(row.scrollWidth>row.clientWidth+1)row.scrollTo({left:t.offsetLeft-row.offsetLeft-16,behavior:smooth()})}
  tabs.forEach((t,i)=>t.onclick=()=>{mark(i);track.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:smooth()})});
  let raf;track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(track.scrollWidth<=track.clientWidth+1)return;const x=track.scrollLeft;let best=0,d=1e9;cards.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft-cards[0].offsetLeft-x);if(dd<d){d=dd;best=i}});if(best!==active)mark(best)})},{passive:true});
 })();
@@ -5604,11 +5670,11 @@ const faqs=[["Чем грунт-эмаль отличается от эмали?
  const pid=p=>p.startsWith('PUR')?'232':p.includes('матов')?'mat':p.startsWith('ИП 222')?'222':p.includes('211')?'211':null;
  const short=p=>p.startsWith('PUR 232')?'PUR 232':p.includes('матов')?'ИП 222 мат.':p.startsWith('ИП 222')?'ИП 222':p;
  $('#review-list').innerHTML=DATA.reviews.map((r,i)=>{const date=(r.meta.match(/\d{2}\.\d{2}\.\d{4}/)||[''])[0],ral=(r.meta.match(/RAL:?\s*(\d{4})/)||[])[1],id=pid(r.product),c=id&&ral&&(productColours[id]||[]).find(x=>String(x.code)===ral);
-  return `<article class="rv-card" aria-label="Отзыв ${i+1} из ${DATA.reviews.length}"><div class="rv-top"><span class="rv-ava" aria-hidden="true">${esc(r.author.trim()[0])}</span><div class="rv-who"><p class="rv-name">${esc(r.author)}</p><p class="rv-sub">${r.rating?stars(r.rating):''}<time>${esc(date)}</time></p></div>`+
+  return `<article class="rv-card" data-review="review-${i+1}" aria-label="Отзыв ${i+1} из ${DATA.reviews.length}"><div class="rv-top"><span class="rv-ava" aria-hidden="true">${esc(r.author.trim()[0])}</span><div class="rv-who"><p class="rv-name">${esc(r.author)}</p><p class="rv-sub">${r.rating?stars(r.rating):''}<time>${esc(date)}</time></p></div>`+
    `<p class="rv-prod">${c?`<i style="background:${esc(c.hex)}" aria-hidden="true"></i>`:''}${esc(r.product.includes(" · ")?r.product:short(r.product))}${ral?' · RAL '+esc(ral):''}</p></div>`+
    `<blockquote class="rv-quote" id="rv-q-${i}">${esc(r.text)}</blockquote><button type="button" class="rv-more" aria-expanded="false" aria-controls="rv-q-${i}" hidden>Читать полностью</button><a class="rv-src" href="${esc(r.url)}" target="_blank" rel="noopener">Отзыв на ${esc(r.source || 'ВсеИнструменты')}<span aria-hidden="true"> ↗</span></a></article>`}).join('');
  const sum=DATA.reviewSummary,box=$('#review-summary');if(sum&&sum.rating){box.innerHTML=`<strong class="rv-score">${esc(Number(sum.rating).toFixed(1).replace('.',','))}</strong>${stars(sum.rating)}`+(sum.url&&sum.count?`<a href="${esc(sum.url)}" target="_blank" rel="noopener">${esc(sum.count)} отзывов на ВсеИнструменты ↗</a>`:sum.note?`<span class="rv-note">${esc(sum.note)}</span>`:'');box.hidden=false}
- const D=$$; D('#review-list .rv-quote').forEach(q=>{const b=q.nextElementSibling;const check=()=>{if(b.getAttribute('aria-expanded')==='true')return;b.hidden=q.scrollHeight<=q.clientHeight+2};check();new ResizeObserver(check).observe(q);b.onclick=()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.textContent=open?'Свернуть':'Читать полностью';q.classList.toggle('is-open',open)}});
+ const D=$$; D('#review-list .rv-quote').forEach(q=>{const b=q.nextElementSibling;const check=()=>{if(b.getAttribute('aria-expanded')==='true')return;b.hidden=q.scrollHeight<=q.clientHeight+2};check();new ResizeObserver(check).observe(q);b.onclick=()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));if(open)landingGoal('review_expand',{review:q.closest('.rv-card').dataset.review});b.textContent=open?'Свернуть':'Читать полностью';q.classList.toggle('is-open',open)}});
  const track=$('#review-list'),cards=$$('.rv-card',track),prev=$('#review-prev'),next=$('#review-next'),pos=$('#review-pos'),nav=$('#reviews .rv-nav');
  const step=()=>cards.length>1?cards[1].getBoundingClientRect().left-cards[0].getBoundingClientRect().left:track.clientWidth;
  const visibleCount=()=>Math.max(1,Math.round((track.clientWidth+parseFloat(getComputedStyle(track).columnGap))/step()));
@@ -5667,7 +5733,7 @@ const faqs=[["Чем грунт-эмаль отличается от эмали?
 let lbGroup=[],lbIdx=0;
 function showLb(){const b=lbGroup[lbIdx];$('#large-photo').src=b.dataset.photo;$('#large-photo').alt=b.dataset.caption;$('#photo-caption').textContent=b.dataset.caption;$$('#lightbox .lb-nav').forEach(n=>n.hidden=lbGroup.length<2)}
 function stepLb(d){if(lbGroup.length<2)return;lbIdx=(lbIdx+d+lbGroup.length)%lbGroup.length;showLb()}
-function bindPhotos(root=document){$$('[data-photo]',root).forEach(b=>b.onclick=()=>{const g=b.closest('.ob-stage');lbGroup=g?$$('[data-photo]',g):[b];lbIdx=lbGroup.indexOf(b);showLb();openDialog($('#lightbox'))})}bindPhotos();
+function bindPhotos(root=document){$$('[data-photo]',root).forEach(b=>b.onclick=()=>{const g=b.closest('.ob-stage');lbGroup=g?$$('[data-photo]',g):[b];lbIdx=lbGroup.indexOf(b);if(g)landingGoal('photo_open',photoInfo(b));showLb();openDialog($('#lightbox'))})}bindPhotos();
 (()=>{const d=$('#lightbox');$('.lb-prev',d).onclick=()=>stepLb(-1);$('.lb-next',d).onclick=()=>stepLb(1);
  d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();stepLb(1)}if(e.key==='ArrowLeft'){e.preventDefault();stepLb(-1)}});
  let x0=null;const im=$('#large-photo');im.draggable=false;im.addEventListener('pointerdown',e=>{x0=e.clientX},{passive:true});im.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)stepLb(dx<0?1:-1)},{passive:true});
@@ -5913,7 +5979,7 @@ function renderCity(query='',requestedPoint=null,unknown=false){
   showDealerPins();
   function selectChoice(index,fromMap=false){
     const {i,address}=choices[index],shop=directory[i];
-    currentShop=i;currentAddress=address;
+    landingGoal('dealer_select',{...dealerContext(cards[index]),view:fromMap?'map':'list'});currentShop=i;currentAddress=address;
     citySelect.value=preferred;
     focusedDealer=choices[index];
     highlightDealer(choices[index]);
@@ -5993,7 +6059,7 @@ function renderCity(query='',requestedPoint=null,unknown=false){
     };
     buttons.push(btn);
     // Claude, шаг 9 (вариант B): магазин карточкой, первый телефон виден сразу
-    const card=document.createElement('div');card.className='dealer-card';card.append(btn);
+    const card=document.createElement('div');card.className='dealer-card';card.dataset.dealer=shop.name;card.dataset.point=i+'-'+shop.addresses.indexOf(address);card.dataset.city=preferred;card.append(btn);
     const phone=(shop.details.find(l=>/^Телефон/i.test(l))||'').replace(/^Телефоны?:\s*/i,'').split(/[,;]/)[0].trim();
     if(phone){const a=document.createElement('a');a.className='dc-phone';let d=phone.replace(/[^\d+]/g,'');if(/^8\d{10}$/.test(d))d='+7'+d.slice(1);else if(/^\d{10}$/.test(d))d='+7'+d;a.href='tel:'+d;a.innerHTML=DC_ICON.phone+'<span>'+esc(phone)+'</span>';card.append(a)}
     else if(shop.phonePlaceholder){
@@ -6066,6 +6132,7 @@ function searchDealer(submitted){
   cancelLocate();
   const value=citySelect.value,key=cityKey(value);
   const matches=key?sortedCities.filter(name=>cityKey(name).startsWith(key)):[];
+  if(submitted && key && (matches.length<=1 || citiesByKey.has(key)))landingGoal('city_search',{city:citiesByKey.get(key)||matches[0]||'unknown',result:matches.length?'found':'not_found'});
   if(submitted && matches.length===1){renderCity(matches[0]);return}
   renderCity(value,null,!!key && !matches.length);
   if(!matches.length || citiesByKey.has(key))return;
@@ -6074,7 +6141,7 @@ function searchDealer(submitted){
     option.setAttribute('role','option');option.setAttribute('aria-selected','false');
     option.id='dealer-city-option-'+index;option.textContent=name;
     option.onmousedown=e=>e.preventDefault();
-    option.onclick=()=>renderCity(name);
+    option.onclick=()=>{landingGoal('city_search',{city:name,result:'found'});renderCity(name)};
     suggestionList.append(option);
   }
   suggestionList.hidden=false;citySelect.setAttribute('aria-expanded','true');
@@ -6271,8 +6338,8 @@ const notOnMarket={ozon:['211','kovka']};
 function marketFor(p,key){
   if(!p||(notOnMarket[key]||[]).includes(p.id))return null;
   const short=productTitles[p.id][1];
-  if(p[key])return {url:p[key],short,verb:'Купить'};
-  if(key==='ozon')return {url:'https://www.ozon.ru/search/?text='+encodeURIComponent('GRANT2K '+short),short,verb:'Найти'};
+  if(p[key])return {url:p[key],id:p.id,short,verb:'Купить'};
+  if(key==='ozon')return {id:p.id,url:'https://www.ozon.ru/search/?text='+encodeURIComponent('GRANT2K '+short),short,verb:'Найти'};
   return null;
 }
 const MK_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
@@ -6286,15 +6353,18 @@ function buyFocusPaint(){
     if(sel.length===1){const m=marketFor(sel[0],key);if(m){url=m.url;text=m.verb+' '+m.short}else hide=true}
     else if(sel.length>1){hide=true;const ms=sel.map(p=>marketFor(p,key)).filter(Boolean);
       if(ms.length){const row=document.createElement('div');row.className='marketplace mk-set';
-        row.innerHTML=`<div><strong>${$('strong img',card)?.outerHTML||''}${esc(name)}</strong><span class="mk-sub mk-pills">${ms.map(m=>`<a href="${esc(m.url)}" target="_blank" rel="noopener" aria-label="${esc(m.verb+' '+m.short+' на '+name)}">${esc(m.short)}${MK_ARROW}</a>`).join('')}</span></div>`;
+        row.innerHTML=`<div><strong>${$('strong img',card)?.outerHTML||''}${esc(name)}</strong><span class="mk-sub mk-pills">${ms.map(m=>`<a data-analytics-product="${esc(m.id)}" href="${esc(m.url)}" target="_blank" rel="noopener" aria-label="${esc(m.verb+' '+m.short+' на '+name)}">${esc(m.short)}${MK_ARROW}</a>`).join('')}</span></div>`;
         card.after(row)}}
     if(url)card.href=url;if(sub&&text)sub.textContent=text;card.hidden=hide});
   if(!buyFocus){chip.hidden=true;chip.innerHTML='';return}
   const name=buyFocus.map(id=>productTitles[id][1]).join(' + ');
   chip.innerHTML=`<img src="${catalogPhoto({id:buyFocus[buyFocus.length-1]})}" alt=""><span>Вы выбрали: <b>${esc(name)}</b></span><button type="button" class="buy-focus-x" aria-label="Сбросить выбор товара">×</button>`;
-  chip.hidden=false;$('.buy-focus-x',chip).onclick=()=>{buyFocus=null;buyFocusAnswers={};buyFocusPaint()};
+  chip.hidden=false;$('.buy-focus-x',chip).onclick=()=>{buyFocus=null;buyAttempt=null;buyFocusAnswers={};buyFocusPaint()};
 }
+let buyAttempt=null;
 function goBuy(ids,answers){
+  buyAttempt=lastControl?.closest('#quiz') && attempt?.finished ? attempt.id : null;
+  landingGoal('where_to_buy_click',{where:controlContext().block,product:ids?.join('+') || 'unspecified',...(buyAttempt?{attempt:buyAttempt}:{})});
   buyFocus=ids&&ids.length?[...ids]:null;buyFocusAnswers=answers||{};buyFocusPaint();
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   setTimeout(()=>{jump($('#buy'));$('#buy-focus')?.focus?.({preventScroll:true})},60);
@@ -6372,7 +6442,7 @@ function msRender(){
    (list.length?`<div class="ms-list">${list.map(msCard).join('')}</div>`:`<div class="ms-empty"><p class="ms-empty-title">В избранном пока пусто</p></div>`)+
    `<div class="ms-quiz-more"><p>Нужно покрытие для другой задачи?</p><button type="button" class="ms-quiz-btn ms-quiz">Подобрать покрытие</button></div>`+
    (sysPending?`<div class="ms-toast" role="status"><span>Удалено из избранного</span><button type="button" class="ms-undo">Отменить</button></div>`:'<div class="ms-toast-live" role="status"></div>');
-  const quiz=$('.ms-quiz',body);if(quiz)quiz.onclick=()=>{$('#my-systems').close();answers={};history=[];quizStep='material';quizPreset=null;quizReset();renderQuiz();if(!$('#quiz').open)openDialog($('#quiz'))};
+  const quiz=$('.ms-quiz',body);if(quiz)quiz.onclick=()=>{$('#my-systems').close();answers={};history=[];quizStep='material';quizPreset=null;quizReset();startAttempt();renderQuiz();if(!$('#quiz').open)openDialog($('#quiz'))};
   $$('.ms-card',body).forEach(card=>{const s=sysRead().find(x=>x.id===card.dataset.id);
     $('.ms-open',card).onclick=()=>msOpen(s);
     $('.ms-buy',card).onclick=()=>goBuy(s.items.map(it=>it.product),s.answers);
@@ -6464,7 +6534,7 @@ function qzLinkRender(){
     $$('[data-link-product]',body).forEach(b=>b.onclick=()=>{const id=b.dataset.linkProduct;$('#quiz').close();openProduct(id)});
     qzLinkSave();
   }
-  const q=$('.qz-link-quiz',body);if(q)q.onclick=()=>{qzLink=null;stripLinkParams();answers={};history=[];quizStep='material';quizPreset=null;quizReset();renderQuiz()};
+  const q=$('.qz-link-quiz',body);if(q)q.onclick=()=>{qzLink=null;stripLinkParams();answers={};history=[];quizStep='material';quizPreset=null;quizReset();startAttempt();renderQuiz()};
   $('#quiz-title').focus({preventScroll:true});body.scrollTop=0;
 }
 function qzLinkItems(){return qzLink.items}
@@ -6594,10 +6664,12 @@ $('#wh-open').onclick = () => {
   whDialog.removeAttribute('aria-describedby');
   if(!whPhone.value.trim())whPhone.value='+7 ';
   validateWholesalePhone(false);
-  openDialog(whDialog);
+  openDialog(whDialog);landingGoal('wholesale_form_open');
 };
 whRequest.onsubmit = event => {
   event.preventDefault();
+  if(!whRequest.reportValidity())return;
+  landingGoal('wholesale_form_complete');
   whRequest.hidden = true;
   $('.wh-head', whDialog).hidden = true;
   whDone.hidden = false;
@@ -6608,6 +6680,45 @@ whRequest.onsubmit = event => {
 };
 
 if('IntersectionObserver' in window&&!motion()){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');io.unobserve(e.target)}}),{threshold:.1});$$('.section h2,.application,.benefit,.steps li,.object,.review').forEach(el=>io.observe(el))}
+
+function observeLandingViews() {
+  if (!landingTracking || !window.IntersectionObserver) return;
+  const watched = [...document.querySelectorAll('.ob-photo,.rv-src,#buy-online,#wh-open')];
+  function extendVisit() {
+    try {const stamp=Number(localStorage.getItem('grant2k.test.buyView'));if(Date.now()-stamp<1800000)localStorage.setItem('grant2k.test.buyView',String(Date.now()));} catch {}
+  }
+  for(const name of ['pointerdown','keydown','scroll']) document.addEventListener(name,extendVisit,{passive:true});
+  const timers = new Map(), visible = new Set(), seen = new Set();
+  function record(el) {
+    if (document.hidden || el.closest('[aria-hidden="true"]') || seen.has(el)) return;
+    if (el.matches('.ob-photo')) landingGoal('photo_view',photoInfo(el));
+    else if (el.matches('.rv-src')) landingGoal('review_link_view',{review:el.closest('.rv-card').dataset.review});
+    else if (el.id==='wh-open') landingGoal('wholesale_cta_view');
+    else {
+      const key='grant2k.test.buyView';
+      try {
+        if(Date.now()-Number(localStorage.getItem(key))<1800000) return;
+        localStorage.setItem(key,String(Date.now()));
+      } catch {}
+      landingGoal('where_to_buy_view');
+    }
+    seen.add(el);
+  }
+  function schedule(el) {
+    clearTimeout(timers.get(el));
+    if (!document.hidden && visible.has(el) && !seen.has(el) && !el.closest('[aria-hidden="true"]'))
+      timers.set(el,setTimeout(()=>record(el),el.matches('.ob-photo')?1000:0));
+  }
+  const observer=new IntersectionObserver(entries=>{
+    for(const e of entries){if(e.intersectionRatio>=0.5)visible.add(e.target);else visible.delete(e.target);schedule(e.target)}
+  },{threshold:[0,0.5]});
+  watched.forEach(el=>observer.observe(el));
+  document.addEventListener('visibilitychange',()=>watched.forEach(schedule));
+  const stage=document.querySelector('.ob-stage');
+  if(stage)new MutationObserver(()=>stage.querySelectorAll('.ob-photo').forEach(schedule)).observe(stage,{subtree:true,attributes:true,attributeFilter:['aria-hidden']});
+}
+observeLandingViews();
+
 // Pure matrix function is exposed for repeatable local verification, without network requests.
 window.grantPrototype={result,products,quizOptions};
 </script><button data-design-id="g0259" class="back-top" id="back-top" type="button" aria-label="Вернуться наверх" hidden><svg data-design-id="g0260" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button><script>const backTop=document.getElementById("back-top");function syncBackTop(){backTop.hidden=window.scrollY<400}window.addEventListener("scroll",syncBackTop,{passive:true});syncBackTop();backTop.addEventListener("click",()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});document.querySelector(".hero h1").setAttribute("tabindex","-1");document.querySelector(".hero h1").focus({preventScroll:true});history.replaceState(null,"",location.pathname+location.search)});</script><script>
