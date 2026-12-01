@@ -4911,6 +4911,63 @@
     52.251457
    ]
   }
+ },
+ {
+  "region": "Москва",
+  "country": "Россия",
+  "city": "Москва",
+  "name": "Фирменный магазин \"Краски КВИЛ\"",
+  "details": [
+   "Адрес: Москва, Троицкий административный округ, Краснопахорский район, квартал № 61, территория промышленного парка «Сенькино», склад № С19",
+   "Телефон: +7 (980) 381-65-96",
+   "Режим работы:",
+   "пн-пт : 8:15-17:00, суб: 9:00-15:00, вс-выходной",
+   "E-mail: tdi@kvil.ru",
+   "Сайт: http://www.kvil.ru",
+   "На карте отмечен промышленный парк «Сенькино». Внутри парка ориентир — склад № С19."
+  ],
+  "addresses": [
+   "Москва, Троицкий административный округ, Краснопахорский район, квартал № 61, территория промышленного парка «Сенькино», склад № С19"
+  ],
+  "coords": [
+   55.441877,
+   37.156728
+  ],
+  "points": {
+   "Москва, Троицкий административный округ, Краснопахорский район, квартал № 61, территория промышленного парка «Сенькино», склад № С19": [37.156728, 55.441877]
+  },
+  "routeLabel": "Маршрут до промпарка",
+  "hours": [
+   [
+    "Пн–пт",
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "08:15",
+    "17:00"
+   ],
+   [
+    "Сб",
+    [
+     6
+    ],
+    "09:00",
+    "15:00"
+   ],
+   [
+    "Вс",
+    [
+     0
+    ],
+    null,
+    null
+   ]
+  ],
+  "timeZone": "Europe/Moscow"
  }
 ]
 </script>
@@ -5834,7 +5891,7 @@ function renderCity(query='',requestedPoint=null,unknown=false){
     let route=contacts.querySelector('.dc-route');
     if(shop.addresses.length){
       if(!route){route=document.createElement('a');route.className='dc-route';route.target='_blank';route.rel='noopener';contacts.append(route)}
-      route.href=$('#map-route').href;route.innerHTML=DC_ICON.pin+'<span>Маршрут</span>';
+      route.href=$('#map-route').href;route.innerHTML=DC_ICON.pin+'<span>'+esc(shop.routeLabel || 'Маршрут')+'</span>';
     }else route?.remove();
     if(fromMap){
       group.replaceChildren(...cards);group.prepend(cards[index]);
@@ -5882,6 +5939,12 @@ function renderCity(query='',requestedPoint=null,unknown=false){
     const card=document.createElement('div');card.className='dealer-card';card.append(btn);
     const phone=(shop.details.find(l=>/^Телефон/i.test(l))||'').replace(/^Телефоны?:\s*/i,'').split(/[,;]/)[0].trim();
     if(phone){const a=document.createElement('a');a.className='dc-phone';let d=phone.replace(/[^\d+]/g,'');if(/^8\d{10}$/.test(d))d='+7'+d.slice(1);else if(/^\d{10}$/.test(d))d='+7'+d;a.href='tel:'+d;a.innerHTML=DC_ICON.phone+'<span>'+esc(phone)+'</span>';card.append(a)}
+    else if(shop.phonePlaceholder){
+      const label=document.createElement('span');
+      label.className='dc-phone';
+      label.innerHTML=DC_ICON.phone+'<span>'+esc(shop.phonePlaceholder)+'</span>';
+      card.append(label);
+    }
     group.append(card);cards.push(card);
   }
   list.replaceChildren(group);
@@ -6042,7 +6105,7 @@ function daCard(p){
   const shop=directory[p.i],parts=addressParts(p.address,p.city),phone=daPhone(shop),hours=daHours(shop),km=daKm(p);
   const where=[parts.street||(shop.mapId?p.city:'Адрес уточняется'),!da.city&&!parts.street.includes(p.city)?p.city:'',daFmtKm(km)].filter(Boolean).join(' · ');
   return `<article class="da-card">${brandStore(shop)?'<small class="da-brand">Фирменный магазин</small>':''}<h3>${esc(storeName(shop))}</h3><p class="da-addr">${esc(where)}</p>${hours?`<p class="da-hours">${esc(hours)}</p>`:''}
-    <div class="da-card-foot">${phone?`<a class="da-phone" href="${esc(phone.href)}">${esc(phone.raw)}</a>`:'<span></span>'}<button type="button" class="da-pick" data-p="${points.indexOf(p)}">${esc(da.req.cta)}</button></div></article>`;
+    <div class="da-card-foot">${phone?`<a class="da-phone" href="${esc(phone.href)}">${esc(phone.raw)}</a>`:`<span class="da-phone">${esc(shop.phonePlaceholder || '')}</span>`}<button type="button" class="da-pick" data-p="${points.indexOf(p)}">${esc(da.req.cta)}</button></div></article>`;
 }
 function daStep1(body){
   const pts=daPoints(),unknown=da.typed&&!da.city;
