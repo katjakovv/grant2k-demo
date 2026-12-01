@@ -9,6 +9,21 @@ if (location.hostname === 'katjakovv.github.io' && location.pathname.startsWith(
     k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
   })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114814405','ym');
   ym(114814405,'init',{ssr:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+  function trackLandingLink(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.closest('#reviews')) return;
+    if (link.getAttribute('href') === '#buy') {
+      ym(114814405, 'reachGoal', 'where_to_buy');
+      return;
+    }
+    const sellers = {'ozon.ru': 'Ozon', 'vseinstrumenti.ru': 'ВсеИнструменты'};
+    const seller = sellers[link.hostname.replace(/^www\./, '')];
+    if (seller) ym(114814405, 'reachGoal', 'seller_click', {seller});
+  }
+  document.addEventListener('click', trackLandingLink, true);
+  document.addEventListener('auxclick', trackLandingLink, true);
+
 }
 </script>
 <link rel="preload" as="script" href="assets/published-content.js"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Двухкомпонентные грунты, эмали и грунт-эмали для дома, техники, оборудования и металлоконструкций. Подберите покрытие для своей задачи и найдите магазин рядом.">
@@ -5534,7 +5549,10 @@ function renderQuiz(){
       }
       if(quizStep==='material'&&quizPreset&&!answers.object)answers.object=quizPreset;
       quizChoice=null;quizStep=qzNext();
-      renderQuiz()});
+      renderQuiz();
+      if (quizStep === 'result' && location.hostname === 'katjakovv.github.io' && location.pathname.startsWith('/grant2k-demo/')) {
+        window.ym?.(114814405, 'reachGoal', 'quiz_result');
+      }});
   }
   qzHead();
   $('#quiz-title').setAttribute('tabindex','-1');$('#quiz-title').focus({preventScroll:true});$('#quiz-body').scrollTop=0;
