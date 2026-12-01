@@ -263,6 +263,11 @@ nav a:hover {
   place-items: center;
 }
 .hero-crop {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
   position: relative;
   max-height: 100%;
   aspect-ratio: 2.1;
