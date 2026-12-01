@@ -5147,7 +5147,7 @@ function previewShades(colours){
   }
   return picks.map(i=>colours[i]);
 }
-function catalogPhoto(p){return 'assets/hero-pack-'+p.id+'.png'}
+function catalogPhoto(p){return 'assets/hero-pack-'+p.id+'.webp'}
 const catalogType={'211':'Грунт','232':'Эмаль','222':'Грунт-эмаль',mat:'Грунт-эмаль',kovka:'Грунт-эмаль'};
 const catalogShort={'211':'УниЭпокс 211','232':'PUR 232','222':'ИП 222',mat:'ИП 222',kovka:'Ковка'};
 const catalogFinish={'211':'Под финишную эмаль','232':'Глянцевая','222':'Полуглянцевая',mat:'Матовая',kovka:'Молотковый эффект'};
@@ -5163,7 +5163,7 @@ function catalog(){
     const shades=n>1?n+' '+ruPlural(n,'оттенок','оттенка','оттенков'):(cols[0]?cols[0].name:'');
     const dots=previewShades(cols).map(c=>`<i style="background:${esc(c.hex)}"></i>`).join('');
     return `<button type="button" class="product-card pc" data-product="${p.id}" data-tone="${p.id}" aria-expanded="false">
-      <span class="pack-shot"><img src="${catalogPhoto(p)}" alt=""></span>
+      <span class="pack-shot"><img src="${catalogPhoto(p)}" width="1400" height="1000" loading="lazy" decoding="async" alt=""></span>
       <span class="pc-body"><span class="pc-type">${esc(catalogType[p.id])}</span><strong class="pack-name">${esc(catalogShort[p.id])}</strong><span class="pc-finish">${esc(catalogFinish[p.id])}</span>
       <span class="pack-foot"><span class="shade-summary"><span aria-hidden="true">${dots}</span>${esc(shades)}</span><span class="pack-arrow" aria-hidden="true"></span></span></span></button>`;
   }).join('');
