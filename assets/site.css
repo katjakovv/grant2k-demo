@@ -7228,6 +7228,7 @@ body {
 }
 #buy .city-entry {
   padding: 0;
+  overflow: visible;
   border: 0;
   border-radius: 0;
   background: none;
@@ -7497,7 +7498,8 @@ body {
 }
 #buy .city-entry input:focus {
   border-color: var(--ink);
-  box-shadow: 0 0 0 1px var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
 }
 #buy .city-entry button:focus-visible {
   outline: 2px solid var(--ink);
@@ -8659,18 +8661,16 @@ body {
   margin: 0;
   line-height: 1.5;
 }
-#dealer-ask .da-other {
-  margin: 4px 0 0;
-  padding: 8px 0;
-  font-size: 14px;
-}
-#dealer-ask .da-other+.da-label {
+#dealer-ask .da-text-label {
   margin-top: 16px;
+}
+#dealer-ask .da-text-wrap {
+  position: relative;
 }
 #dealer-ask textarea {
   width: 100%;
   min-height: 168px;
-  padding: 12px 14px;
+  padding: 12px 50px 12px 14px;
   border: 1.5px solid #dfe2ec;
   border-radius: 14px;
   background: #fff;
@@ -8692,17 +8692,27 @@ body {
   flex-wrap: wrap;
 }
 #dealer-ask .da-copy {
-  min-height: 48px;
-  padding: 12px 28px;
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #5d6786;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#dealer-ask .da-copy:hover, #dealer-ask .da-copy:focus-visible {
+  color: var(--ink);
+  background: #f3f4f8;
 }
 #dealer-ask .da-copied {
   font-size: 14px;
   font-weight: 600;
   color: #1f7a45;
-}
-#dealer-ask .da-send+.da-note {
-  color: #5d6786;
-  font-weight: 400;
 }
 @media (max-width:700px) {
   #dealer-ask {
@@ -8732,9 +8742,6 @@ body {
   }
   #dealer-ask .da-map {
     height: 260px;
-  }
-  #dealer-ask .da-copy {
-    flex: 1;
   }
 }
 /* Claude, правки Кати 24.11 к шагу 12: оттенки раскрываются в списке, спокойная карточка результата */
