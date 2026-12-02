@@ -117,7 +117,7 @@ html body .header .sys-pill.has-fav {
   font-weight: 700;
 }
 .header .nav-call svg {
-  display: none;
+  display: block;
 }
 @media (min-width: 1100px) {
   html body .header #nav a {
@@ -397,7 +397,7 @@ html body .header .sys-pill.has-fav {
 }
 .header .nav-call, .header .nav-telegram {
   background: var(--on-dark);
-  width: auto;
+  width: 44px;
   height: 44px;
   display: inline-flex;
   align-items: center;
@@ -405,7 +405,7 @@ html body .header .sys-pill.has-fav {
   color: var(--white);
   font-weight: 700;
   font-size: var(--text-15);
-  padding: 0 var(--space-16);
+  padding: 0;
   border-radius: 12px;
   text-decoration: none;
 }
@@ -452,7 +452,6 @@ html body .header .sys-pill.has-fav {
 @media (min-width: 1100px) {
   .header .nav-call {
     margin-left: calc(var(--space-8) - var(--hdr-gap,28px));
-    padding-top: 2px;
   }
   .header .fav-label {
     display: inline;
@@ -489,17 +488,6 @@ html body .header .sys-pill.has-fav {
     width: 44px;
     margin-left: 0;
     padding: 0;
-  }
-  .header .nav-telegram span {
-    display: none;
-  }
-}
-@media (min-width: 1100px) and (max-width: 1179px) {
-  html body .header .wordmark img {
-    width: 128px;
-  }
-  .header .nav-call, .header .nav-telegram {
-    padding-inline: var(--space-8);
   }
 }
 @media (max-width: 359px) {
