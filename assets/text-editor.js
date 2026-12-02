@@ -38,7 +38,7 @@ const designProps={
 'margin-top':/^-?\d{1,3}px$/,'margin-bottom':/^-?\d{1,3}px$/,'margin-left':/^(auto|-?\d{1,3}px)$/,'margin-right':/^(auto|-?\d{1,3}px)$/,
 'gap':/^\d{1,3}px$/,'border-width':/^\d{1,2}px$/,'border-color':/^#[a-f0-9]{6}$/i,'border-style':/^(none|solid|dashed|dotted)$/,'border-radius':/^\d{1,3}px$/,'max-width':/^(none|[1-9]\d{0,3}(px|%))$/,'align-self':/^(auto|start|center|end|stretch)$/
 };
-const selectorPattern=/^\[data-design-id="g\d+"\]( > [a-z][a-z0-9-]*:nth-of-type\([1-9]\d*\))*$/;
+const selectorPattern=/^(?:#[a-z][a-z0-9-]*|\[data-design-id="g\d+"\])( > [a-z][a-z0-9-]*:nth-of-type\([1-9]\d*\))*$/;
 function validStyles(styles){return styles&&typeof styles==='object'&&!Array.isArray(styles)&&Object.keys(styles).length<6000&&Object.entries(styles).every(([k,v])=>{const [scope,selector,prop,...rest]=k.split('|');return !rest.length&&['all','phone','tablet','desktop'].includes(scope)&&selectorPattern.test(selector)&&Object.prototype.hasOwnProperty.call(designProps,prop)&&typeof v==='string'&&designProps[prop].test(v)})}
 const overrides=document.createElement('style');overrides.id='grant-design-overrides';document.head.append(overrides);
 function applyStyles(){const media={all:'',phone:'(max-width:640px)',tablet:'(min-width:641px) and (max-width:1100px)',desktop:'(min-width:1101px)'};let css='';for(const scope of ['all','phone','tablet','desktop']){let rules='';for(const [k,v] of Object.entries(draftStyles)){const [s,selector,prop]=k.split('|');if(s===scope)rules+=`${selector}{${prop}:${v}!important}\n`}css+=media[scope]?`@media ${media[scope]}{${rules}}\n`:rules}overrides.textContent=css}

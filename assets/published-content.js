@@ -2,8 +2,10 @@
   'use strict';
   // The published field keys are the original, untrimmed DOM text nodes.
   const media = {
-    all: '', phone: '(max-width:640px)',
-    tablet: '(min-width:641px) and (max-width:1100px)', desktop: '(min-width:1101px)'
+    all: '',
+    phone: '@container style(--layout: compact) or style(--layout: phone)',
+    tablet: '@container style(--layout: tablet)',
+    desktop: '@media (min-width: 1100px)'
   };
   const designProps={
   'font-size':/^([1-9]\d{0,2})(\.\d+)?px$/,'font-weight':/^(400|500|600|700|800|900)$/,'line-height':/^(0\.[8-9]\d*|[1-3](\.\d+)?|4)$/,'letter-spacing':/^-?\d{1,2}(\.\d+)?px$/,
@@ -12,7 +14,7 @@
   'margin-top':/^-?\d{1,3}px$/,'margin-bottom':/^-?\d{1,3}px$/,'margin-left':/^(auto|-?\d{1,3}px)$/,'margin-right':/^(auto|-?\d{1,3}px)$/,
   'gap':/^\d{1,3}px$/,'border-width':/^\d{1,2}px$/,'border-color':/^#[a-f0-9]{6}$/i,'border-style':/^(none|solid|dashed|dotted)$/,'border-radius':/^\d{1,3}px$/,'max-width':/^(none|[1-9]\d{0,3}(px|%))$/,'align-self':/^(auto|start|center|end|stretch)$/
   };
-  const selectorPattern=/^\[data-design-id="g\d+"\]( > [a-z][a-z0-9-]*:nth-of-type\([1-9]\d*\))*$/;
+  const selectorPattern=/^(?:#[a-z][a-z0-9-]*|\[data-design-id="g\d+"\])( > [a-z][a-z0-9-]*:nth-of-type\([1-9]\d*\))*$/;
   function validStyles(styles) {
     if (!styles || typeof styles !== 'object' || Array.isArray(styles)) return false;
     const entries = Object.entries(styles);
@@ -25,19 +27,31 @@
     });
   }
 
+  // Older saved settings may still address the original header and hero controls.
+  const legacyTargets = {
+    g0003: 'site-header', g0006: 'header-logo', g0007: 'menu-toggle',
+    g0008: 'nav', g0034: 'hero-buy', g0259: 'back-top'
+  };
+  function publishedSelector(selector) {
+    return selector.replace(/^\[data-design-id="(g\d+)"\]/, (old, key) =>
+      legacyTargets[key] ? '#' + legacyTargets[key] : old);
+  }
+
   function applyStyles(styles) {
     let css = '';
     for (const [scope, query] of Object.entries(media)) {
       let rules = '';
       for (const [key, value] of Object.entries(styles)) {
         const [target, selector, property] = key.split('|');
-        if (target === scope) rules += `${selector}{${property}:${value}!important}\n`;
+        if (target === scope) rules += `${publishedSelector(selector)}{${property}:${value}}\n`;
       }
-      css += query ? `@media ${query}{${rules}}\n` : rules;
+      css += query ? `${query}{${rules}}\n` : rules;
     }
     const overrides = document.createElement('style');
     overrides.id = 'grant-design-overrides';
-    overrides.textContent = css;
+    overrides.textContent = `@layer published {
+${css}
+}`;
     document.head.append(overrides);
   }
 
