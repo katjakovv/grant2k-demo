@@ -32,7 +32,7 @@
   border-radius: 8px;
   padding: 10px 14px;
 }
-.header .nav-call:focus-visible,.header .menu-toggle:focus-visible {
+.header .nav-call:focus-visible,.header .nav-telegram:focus-visible,.header .menu-toggle:focus-visible {
   outline: 2px solid var(--white);
   outline-offset: 2px;
 }
@@ -359,11 +359,11 @@ html body .header .sys-pill.has-fav {
 .header .sys-pill.has-fav {
   background: var(--orange);
 }
-.header .nav-call:focus-visible {
+.header .nav-call:focus-visible, .header .nav-telegram:focus-visible {
   background: var(--muted);
 }
 @media (hover: hover) {
-  .header .nav-call:hover {
+  .header .nav-call:hover, .header .nav-telegram:hover {
     background: var(--muted);
   }
 }
@@ -395,7 +395,7 @@ html body .header .sys-pill.has-fav {
     border-radius: 50%;
   }
 }
-.header .nav-call {
+.header .nav-call, .header .nav-telegram {
   background: var(--on-dark);
   width: auto;
   height: 44px;
@@ -460,5 +460,53 @@ html body .header .sys-pill.has-fav {
     font-weight: 700;
     font-size: var(--text-15);
     white-space: nowrap;
+  }
+}
+
+.header .nav-telegram {
+  order: 6;
+  flex: none;
+  gap: var(--space-8);
+  margin-left: calc(var(--space-8) - var(--hdr-gap, 28px));
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .header .nav-inner {
+    --hdr-gap: 8px;
+    gap: var(--hdr-gap);
+  }
+  html body .header #nav {
+    margin-left: 0;
+    gap: var(--space-12);
+  }
+  html body .header .nav-quiz {
+    margin-left: 0;
+    padding-inline: var(--space-12);
+  }
+}
+@container style(--layout: compact) or style(--layout: phone) or style(--layout: tablet) {
+  .header .nav-telegram {
+    order: 1;
+    width: 44px;
+    margin-left: 0;
+    padding: 0;
+  }
+  .header .nav-telegram span {
+    display: none;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1179px) {
+  html body .header .wordmark img {
+    width: 128px;
+  }
+  .header .nav-call, .header .nav-telegram {
+    padding-inline: var(--space-8);
+  }
+}
+@media (max-width: 359px) {
+  .header .nav-inner {
+    gap: 4px;
+  }
+  .header:has(.has-fav) .wordmark img {
+    width: 72px;
   }
 }
