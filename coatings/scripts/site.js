@@ -265,10 +265,10 @@ function installTaskPicker() {
       if (!Array.isArray(record?.answers) || record.answers.length !== questions.length) return null;
       const answers = [...record.answers];
       // Older records stored the choice between the two ИП 222 kits separately.
-      if (answers[3] === 'Матовый') answers[3] = 'Полуматовый';
+      if (answers[3] === 'Полуматовый') answers[3] = 'Матовый';
       if (answers[3] === 'Глянец') answers[3] = 'Глянцевый';
       if (answers[3] === 'Полуглянец или мат' || (!answers[3] && record.finish)) {
-        if (record.finish === 'matte') answers[3] = 'Полуматовый';
+        if (record.finish === 'matte') answers[3] = 'Матовый';
         else if (record.finish === 'semi') answers[3] = 'Полуглянцевый';
         else return null;
       }
