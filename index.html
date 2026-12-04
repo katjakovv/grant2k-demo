@@ -32,6 +32,21 @@ if (landingTracking) {
   })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114814405','ym');
   ym(114814405,'init',{ssr:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
 
+  window.addEventListener('b24:form:init', (event) => {
+    const form = event.detail?.object;
+    if (String(form?.identification?.id) !== '7') return;
+
+    // Метрика может не вызвать callback. Отправка формы от него не зависит.
+    try {
+      window.ym?.(114814405, 'getClientID', (clientID) => {
+        if (typeof clientID === 'string' && clientID.trim()) {
+          form.setProperty('ya_client_id', clientID);
+        }
+      });
+    } catch {
+      // Блокировщик может прервать обращение к счётчику.
+    }
+  });
 }
 </script>
 <link rel="preload" as="script" href="assets/published-content.js"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Двухкомпонентные грунты, эмали и грунт-эмали для дома, техники, оборудования и металлоконструкций. Подберите покрытие для своей задачи и найдите магазин рядом.">
