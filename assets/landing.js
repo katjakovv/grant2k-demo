@@ -1,5 +1,5 @@
 'use strict';
-document.getElementById('crm-preview').append(document.querySelector('script[data-b24-form]'));
+document.getElementById('crm-preview').append(document.querySelector('script[data-b24-form^="inline/7/"]'));
 const products = DATA.products;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -489,6 +489,39 @@ function dealerContext(element) {
   if (!card) return {};
   return {dealer:card.dataset.dealer,point:card.dataset.point,city:card.dataset.city};
 }
+// A dealer phone link always keeps its native tel: action.
+let dealerClickForm;
+const pendingDealerCalls = [];
+
+function sendNextDealerCall() {
+  if (!dealerClickForm || dealerClickForm.loading || !pendingDealerCalls.length) return;
+  const {id, title} = pendingDealerCalls.shift();
+  dealerClickForm.setProperty('dealer_point_id', id);
+  dealerClickForm.setValues({DEAL_TITLE: title});
+  dealerClickForm.submit();
+}
+
+window.addEventListener('b24:form:init', event => {
+  const form = event.detail?.object;
+  if (String(form?.identification?.id) !== '9') return;
+  dealerClickForm = form;
+  queueMicrotask(sendNextDealerCall);
+});
+for (const state of ['success', 'error']) {
+  window.addEventListener('b24:form:send:' + state, event => {
+    if (event.detail?.object === dealerClickForm) queueMicrotask(sendNextDealerCall);
+  });
+}
+
+function trackDealerPhone(link) {
+  const point = link.closest('[data-dealer-point-id]');
+  if (!point?.dataset.dealerPointId || !landingTracking) return;
+  pendingDealerCalls.push({
+    id: point.dataset.dealerPointId,
+    title: 'Клик на телефон — ' + point.dataset.dealer + ', ' + point.dataset.city
+  });
+  sendNextDealerCall();
+}
 function linkGoal(event) {
   if (event.type==='auxclick' && event.button!==1) return;
   const link=event.target.closest('a[href]');
@@ -501,6 +534,7 @@ function linkGoal(event) {
   const city=dealer.city || citiesByKey.get(cityKey(citySelect.value)) || 'unspecified';
   const product=link.dataset.analyticsProduct || link.closest('#product-detail')?.dataset.tone || (link.closest('#buy') && buyFocus?.join('+')) || 'unspecified';
   if (link.protocol==='tel:') {
+    if (event.type === 'click') trackDealerPhone(link);
     const card=link.closest('.dealer-card,.da-card');
     const phones=[...(card?.querySelectorAll('a[href^="tel:"]') || [])];
     const numbers=[...new Set(phones.map(a=>a.href))];
@@ -1089,7 +1123,9 @@ function renderCity(query='',requestedPoint=null,unknown=false){
     };
     buttons.push(btn);
     // Claude, шаг 9 (вариант B): магазин карточкой, первый телефон виден сразу
-    const card=document.createElement('div');card.className='dealer-card';card.dataset.storeType=brandStore(shop)?'brand_store':'partner';card.dataset.contactSource='dealer_list';card.dataset.dealer=shop.name;card.dataset.point=i+'-'+shop.addresses.indexOf(address);card.dataset.city=preferred;card.append(btn);
+    const card=document.createElement('div');card.className='dealer-card';card.dataset.storeType=brandStore(shop)?'brand_store':'partner';card.dataset.contactSource='dealer_list';card.dataset.dealer=shop.name;card.dataset.point=i+'-'+shop.addresses.indexOf(address);card.dataset.city=preferred;
+    if (dealerPointIds[shop.code]) card.dataset.dealerPointId = dealerPointIds[shop.code];
+    card.append(btn);
     const phone=(shop.details.find(l=>/^Телефон/i.test(l))||'').replace(/^Телефоны?:\s*/i,'').split(/[,;]/)[0].trim();
     if(phone){const a=document.createElement('a');a.className='dc-phone';let d=phone.replace(/[^\d+]/g,'');if(/^8\d{10}$/.test(d))d='+7'+d.slice(1);else if(/^\d{10}$/.test(d))d='+7'+d;a.href='tel:'+d;a.innerHTML=DC_ICON.phone+'<span>'+esc(phone)+'</span>';card.append(a)}
     else if(shop.phonePlaceholder){
@@ -1263,7 +1299,7 @@ function daSummary(){const r=da.req;return `<div class="da-req"><div><small>${es
 function daCard(p){
   const shop=directory[p.i],parts=addressParts(p.address,p.city),phone=daPhone(shop),hours=daHours(shop),km=daKm(p);
   const where=[parts.street||(shop.mapId?p.city:'Адрес уточняется'),!da.city&&!parts.street.includes(p.city)?p.city:'',daFmtKm(km)].filter(Boolean).join(' · ');
-  return `<article class="da-card" data-dealer="${esc(shop.name)}" data-city="${esc(p.city)}" data-point="${p.i}-${shop.addresses.indexOf(p.address)}" data-store-type="${brandStore(shop)?'brand_store':'partner'}" data-contact-source="purchase_dialog">${brandStore(shop)?'<small class="da-brand">Фирменный магазин</small>':''}<h3>${esc(storeName(shop))}</h3><p class="da-addr">${esc(where)}</p>${hours?`<p class="da-hours">${esc(hours)}</p>`:''}
+  return `<article class="da-card" data-dealer="${esc(shop.name)}" data-city="${esc(p.city)}" data-dealer-point-id="${dealerPointIds[shop.code] || ''}" data-point="${p.i}-${shop.addresses.indexOf(p.address)}" data-store-type="${brandStore(shop)?'brand_store':'partner'}" data-contact-source="purchase_dialog">${brandStore(shop)?'<small class="da-brand">Фирменный магазин</small>':''}<h3>${esc(storeName(shop))}</h3><p class="da-addr">${esc(where)}</p>${hours?`<p class="da-hours">${esc(hours)}</p>`:''}
     <div class="da-card-foot">${phone?`<a class="da-phone" href="${esc(phone.href)}">${esc(phone.raw)}</a>`:`<span class="da-phone">${esc(shop.phonePlaceholder || '')}</span>`}<button type="button" class="da-pick" data-p="${points.indexOf(p)}">${esc(da.req.cta)}</button></div></article>`;
 }
 function daStep1(body){
@@ -1306,7 +1342,7 @@ function daStep2(body){
     return 'mailto:'+to+'?subject='+encodeURIComponent(subject)+cc+'&body='+encodeURIComponent(text.replace(/\r\n|\r|\n/g,'\r\n'));
   }
   body.innerHTML=`<h2 id="da-title" tabindex="-1">${esc(storeName(shop))}</h2><p class="da-addr">${esc([p.city,parts.street||'Адрес уточняется'].join(', '))}</p>
-   <div class="da-contacts">${tmp.innerHTML}</div>
+   <div class="da-contacts" data-dealer-point-id="${dealerPointIds[shop.code] || ''}" data-dealer="${esc(shop.name)}" data-city="${esc(p.city)}">${tmp.innerHTML}</div>
    <label class="da-label da-text-label" for="da-text">Текст запроса — можно изменить</label>
    <div class="da-text-wrap"><textarea id="da-text" rows="7">${esc(da.text??da.req.text)}</textarea>
      <button type="button" class="da-copy" title="Скопировать текст" aria-label="Скопировать текст">
@@ -1675,7 +1711,8 @@ const showWholesale = () => {
 };
 document.querySelector('#wh-open').onclick = showWholesale;
 if(location.hash === '#opt') window.addEventListener('DOMContentLoaded',showWholesale);
-window.addEventListener('b24:form:send:success', () => {
+window.addEventListener('b24:form:send:success', event => {
+  if (String(event.detail?.object?.identification?.id) !== '7') return;
   landingGoal('wholesale_form_complete');
   landingGoal('wholesale_request');
 });
