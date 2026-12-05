@@ -518,7 +518,7 @@ function trackDealerPhone(link) {
   if (!point?.dataset.dealerPointId || !landingTracking) return;
   pendingDealerCalls.push({
     id: point.dataset.dealerPointId,
-    title: 'Клик на телефон — ' + point.dataset.dealer + ', ' + point.dataset.city
+    title: 'Звонок дилеру — ' + point.dataset.dealer + ', ' + point.dataset.city
   });
   sendNextDealerCall();
 }
